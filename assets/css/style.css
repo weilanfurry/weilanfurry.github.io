@@ -956,6 +956,156 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   margin-top: 14px;
 }
 
+/* ============ Ecosystem ============ */
+
+.ecosystem-hero {
+  padding-bottom: 64px;
+}
+
+.ecosystem-layout {
+  padding-top: 34px;
+  padding-bottom: 112px;
+}
+
+.ecosystem-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.28fr) 1fr;
+  gap: clamp(24px, 5vw, 76px);
+  padding: 42px 0 54px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ecosystem-row:first-child {
+  border-top: 1px solid var(--line-strong);
+}
+
+.ecosystem-index,
+.ecosystem-item-index {
+  display: block;
+  color: var(--cyan);
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.ecosystem-heading h2 {
+  margin-top: 14px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+}
+
+.ecosystem-heading p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ecosystem-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  align-content: start;
+}
+
+.ecosystem-item {
+  min-width: 0;
+  min-height: 144px;
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--line);
+  color: var(--txt);
+}
+
+.ecosystem-item h3 {
+  margin: 16px 0 10px;
+  font-size: clamp(17px, 1.75vw, 21px);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ecosystem-item-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ecosystem-item-note.upcoming {
+  color: var(--amber);
+}
+
+.ecosystem-item-author {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ecosystem-item-link {
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ecosystem-item-link:hover,
+.ecosystem-item-link:focus-visible {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.ecosystem-item-link .ecosystem-item-note {
+  color: var(--cyan);
+}
+
+.ecosystem-pending {
+  min-height: 144px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--muted);
+}
+
+.ecosystem-pending-mark {
+  color: var(--faint);
+  font: 42px var(--mono);
+  letter-spacing: -0.12em;
+}
+
+.ecosystem-pending p {
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 860px) {
+  .ecosystem-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ecosystem-layout {
+    padding-top: 20px;
+    padding-bottom: 72px;
+  }
+
+  .ecosystem-row {
+    padding: 34px 0 38px;
+  }
+
+  .ecosystem-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+
+  .ecosystem-item {
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ecosystem-items {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ============ Products ============ */
 
 .product-grid {
@@ -2388,7 +2538,7 @@ html[data-theme="light"] .soon {
   color: var(--amber);
 }
 
-/* Guessor brand band (Nexabox × PullTogether) */
+/* Guessor brand band (Nexabox × TractLab) */
 
 .brand-band {
   display: flex;

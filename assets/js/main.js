@@ -178,7 +178,7 @@
   });
 
   /* ---------- Project modal ---------- */
-  const projects = window.PULLTOGETHER_PROJECTS || {};
+  const projects = window.TRACTLAB_PROJECTS || {};
   const modalOverlay = document.getElementById("project-modal");
 
   if (modalOverlay) {
