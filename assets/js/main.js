@@ -1,140 +1,143 @@
 (() => {
   "use strict";
 
-  /* ---------- Theme toggle ---------- */
-  const applyTheme = (t) => {
-    document.documentElement.dataset.theme = t;
-    try {
-      localStorage.setItem("pulltogether-theme", t);
-    } catch (e) {
-      /* ignore */
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 主题 ---------- */
+
+  const themeMeta = (() => {
+    let el = document.querySelector('meta[name="theme-color"]');
+    if (!el) {
+      el = document.createElement("meta");
+      el.name = "theme-color";
+      document.head.appendChild(el);
     }
+    return el;
+  })();
+
+  const syncThemeMeta = () => {
+    themeMeta.content = root.dataset.theme === "light" ? "#fbfbfd" : "#07090d";
+  };
+
+  syncThemeMeta();
+
+  let themeTimer = 0;
+  const applyTheme = (next) => {
+    // 切换瞬间统一过渡，避免亮度突变；结束后立刻卸载，避免拖慢交互。
+    root.classList.add("theming");
+    root.dataset.theme = next;
+    syncThemeMeta();
+    try {
+      localStorage.setItem("pulltogether-theme", next);
+    } catch (e) {
+      /* 忽略隐私模式下的写入失败 */
+    }
+    window.clearTimeout(themeTimer);
+    themeTimer = window.setTimeout(() => root.classList.remove("theming"), 320);
   };
 
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const cur = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      applyTheme(cur);
+      applyTheme(root.dataset.theme === "light" ? "dark" : "light");
     });
   }
 
-  /* ---------- Mobile nav ---------- */
-  const toggle = document.querySelector(".nav-toggle");
+  /* ---------- 移动端导航 ---------- */
+
+  const navToggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => nav.classList.toggle("open"));
-    nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("open"))
-    );
+
+  if (navToggle && nav) {
+    const setNav = (open) => {
+      nav.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    navToggle.addEventListener("click", () => {
+      setNav(!nav.classList.contains("open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setNav(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!nav.classList.contains("open")) return;
+      if (nav.contains(event.target) || navToggle.contains(event.target)) return;
+      setNav(false);
+    });
+
+    window.matchMedia("(min-width: 861px)").addEventListener("change", (event) => {
+      if (event.matches) setNav(false);
+    });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  /* ---------- 滚动入场 ---------- */
+
+  const reveals = Array.from(document.querySelectorAll(".reveal"));
+
+  if (!reveals.length) {
+    /* 无入场元素 */
+  } else if (!("IntersectionObserver" in window) || reduceMotion) {
+    reveals.forEach((el) => el.classList.add("in"));
+  } else {
+    // 同一容器内的元素依次入场，30–70ms 的短间隔，避免整屏同时出现。
+    const order = new Map();
+    reveals.forEach((el) => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const group = Array.from(parent.children).filter((child) =>
+        child.classList.contains("reveal")
+      );
+      order.set(el, Math.min(group.indexOf(el), 5));
+    });
+
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const step = order.get(el) || 0;
+          el.style.setProperty("--reveal-delay", `${step * 60}ms`);
+          el.classList.add("in");
+          io.unobserve(el);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: "0px 0px -48px 0px" }
     );
-    revealEls.forEach((el) => io.observe(el));
-    // 兜底：若观察器在 1.5s 内未触发（如部分嵌入/无头环境），
-    // 让首屏内元素直接显现，避免内容永久隐藏。
-    setTimeout(() => {
-      revealEls.forEach((el) => {
+
+    reveals.forEach((el) => io.observe(el));
+
+    // 兜底：观察器未触发时不要让内容一直隐藏。
+    window.setTimeout(() => {
+      reveals.forEach((el) => {
         if (el.getBoundingClientRect().top < window.innerHeight) {
           el.classList.add("in");
         }
       });
-    }, 1500);
-  } else {
-    revealEls.forEach((el) => el.classList.add("in"));
+    }, 1600);
   }
 
-  /* ---------- Typewriter terminal ---------- */
-  const term = document.querySelector("[data-type]");
-  if (term) {
-    const body = term.querySelector(".term-body") || term;
-    const lines = Array.from(term.querySelectorAll(".ln")).map(
-      (el) => el.innerHTML
-    );
-    body.innerHTML = "";
+  /* ---------- 页脚年份 ---------- */
 
-    const cursor = document.createElement("span");
-    cursor.className = "cursor";
-    cursor.textContent = "";
-
-    let lineIdx = 0;
-    let charIdx = 0;
-    let speed = 14;
-
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    const type = async () => {
-      while (lineIdx < lines.length) {
-        const line = document.createElement("span");
-        line.className = "ln";
-        body.appendChild(line);
-        body.appendChild(cursor);
-
-        const text = lines[lineIdx];
-        while (charIdx < text.length) {
-          const chunk = text[charIdx];
-          if (chunk === "<") {
-            const close = text.indexOf(">", charIdx);
-            line.innerHTML += text.slice(charIdx, close + 1);
-            charIdx = close + 1;
-          } else {
-            line.innerHTML += chunk.replace(/&/g, "&amp;");
-            charIdx++;
-          }
-          if (speed > 2 && Math.random() < 0.05) await sleep(45);
-          else if (speed > 2 && Math.random() < 0.12) await sleep(0);
-          else await sleep(speed);
-        }
-        lineIdx++;
-        charIdx = 0;
-        await sleep(260);
-        line.classList.add("done");
-      }
-      cursor.remove();
-    };
-
-    let typingStarted = false;
-    const startTyping = () => {
-      if (typingStarted) return;
-      typingStarted = true;
-      type();
-    };
-
-    const io2 = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          startTyping();
-          io2.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    io2.observe(term);
-    setTimeout(startTyping, 900);
-  }
-
-  /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => {
-    el.textContent = new Date().getFullYear();
+    el.textContent = String(new Date().getFullYear());
   });
 
-  /* ---------- Mailto form ---------- */
+  /* ---------- 邮件表单 ---------- */
+
   document.querySelectorAll("form[data-mailto]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
       const to = form.getAttribute("data-mailto");
       const subject = encodeURIComponent(form.subject.value || "");
       const body = encodeURIComponent(form.body.value || "");
@@ -142,7 +145,8 @@
     });
   });
 
-  /* ---------- Code highlighting ---------- */
+  /* ---------- 代码高亮 ---------- */
+
   const escapeHtml = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -154,22 +158,22 @@
     if (lang === "json") {
       html = text.replace(
         /("(?:[^"\\]|\\.)*")(\s*:)|("(?:[^"\\]|\\.)*")|\b(true|false|null)\b|\b(\d+(?:\.\d+)?)\b/g,
-        (m, key, colon, str, kw, num) => {
+        (match, key, colon, str, keyword, num) => {
           if (key) return `<span class="k">${key}</span>${colon}`;
           if (str) return `<span class="s">${str}</span>`;
-          if (kw || num) return `<span class="n">${kw || num}</span>`;
-          return m;
+          if (keyword || num) return `<span class="n">${keyword || num}</span>`;
+          return match;
         }
       );
     } else if (lang === "python") {
       html = text.replace(
         /(#[^\n]*)|(f?"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(@\w+)|\b(def|class|return|import|from|pass|if|elif|else|for|while|in|not|and|or|None|True|False|self|async|await)\b/g,
-        (m, comment, str, decor, kw) => {
+        (match, comment, str, decorator, keyword) => {
           if (comment) return `<span class="dim">${comment}</span>`;
           if (str) return `<span class="s">${str}</span>`;
-          if (decor) return `<span class="n">${decor}</span>`;
-          if (kw) return `<span class="k">${kw}</span>`;
-          return m;
+          if (decorator) return `<span class="n">${decorator}</span>`;
+          if (keyword) return `<span class="k">${keyword}</span>`;
+          return match;
         }
       );
     }
@@ -177,27 +181,28 @@
     block.innerHTML = html;
   });
 
-  /* ---------- Project modal ---------- */
-  const projects = window.TRACTLAB_PROJECTS || {};
-  const modalOverlay = document.getElementById("project-modal");
+  /* ---------- 项目详情弹层 ---------- */
 
-  if (modalOverlay) {
-    const modal = modalOverlay.querySelector(".modal");
-    const closeBtn = modalOverlay.querySelector(".modal-close");
-    const modalId = modalOverlay.querySelector("#modal-id");
-    const modalTitle = modalOverlay.querySelector("#modal-title");
-    const modalSub = modalOverlay.querySelector("#modal-sub");
-    const modalTags = modalOverlay.querySelector("#modal-tags");
-    const modalSpecs = modalOverlay.querySelector("#modal-specs");
-    const modalLinks = modalOverlay.querySelector("#modal-links");
-    const modalDesc = modalOverlay.querySelector("#modal-desc");
+  const projects = window.TRACTLAB_PROJECTS || {};
+  const overlay = document.getElementById("project-modal");
+
+  if (overlay) {
+    const modal = overlay.querySelector(".modal");
+    const closeBtn = overlay.querySelector(".modal-close");
+    const modalId = overlay.querySelector("#modal-id");
+    const modalTitle = overlay.querySelector("#modal-title");
+    const modalSub = overlay.querySelector("#modal-sub");
+    const modalTags = overlay.querySelector("#modal-tags");
+    const modalSpecs = overlay.querySelector("#modal-specs");
+    const modalLinks = overlay.querySelector("#modal-links");
+    const modalDesc = overlay.querySelector("#modal-desc");
     let lastFocused = null;
 
     const closeModal = () => {
-      if (!modalOverlay.classList.contains("open")) return;
-      modalOverlay.classList.remove("open");
+      if (!overlay.classList.contains("open")) return;
+      overlay.classList.remove("open");
       document.body.classList.remove("modal-open");
-      if (lastFocused) lastFocused.focus();
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     };
 
     const openModal = (key) => {
@@ -208,58 +213,51 @@
       modalId.textContent = data.id || "";
       modalTitle.textContent = data.title || "";
       modalSub.textContent = data.sub || "";
-      modalTags.innerHTML = (data.tags || []).join("");
-      modalTags.style.display = data.tags && data.tags.length ? "" : "none";
+      modalTags.innerHTML = (data.tags || []).map((tag) => `<span class="chip">${tag}</span>`).join("");
 
       modalSpecs.innerHTML = (data.specs || [])
-        .map(
-          (pair) =>
-            `<li><span>${pair[0]}</span><span class="val">${pair[1]}</span></li>`
-        )
+        .map((pair) => `<li><span>${pair[0]}</span><span class="val">${pair[1]}</span></li>`)
         .join("");
 
       modalLinks.querySelectorAll("[data-kind]").forEach((link) => {
         const href = (data.links || {})[link.dataset.kind];
         if (href) {
           link.href = href;
-          link.style.display = "";
+          link.hidden = false;
           if (link.dataset.kind === "docs") {
             link.removeAttribute("target");
           } else {
             link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener");
           }
         } else {
           link.removeAttribute("href");
-          link.style.display = "none";
+          link.hidden = true;
         }
       });
 
-      modalDesc.innerHTML = (data.desc || [])
-        .map((p) => `<p>${p}</p>`)
-        .join("");
+      modalDesc.innerHTML = (data.desc || []).map((p) => `<p>${p}</p>`).join("");
 
-      modalOverlay.classList.add("open");
+      overlay.classList.add("open");
       document.body.classList.add("modal-open");
       modal.scrollTop = 0;
       closeBtn.focus();
     };
 
     closeBtn.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) closeModal();
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeModal();
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modalOverlay.classList.contains("open")) {
-        closeModal();
-      }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && overlay.classList.contains("open")) closeModal();
     });
 
     document.querySelectorAll("[data-project]").forEach((card) => {
       const show = () => openModal(card.dataset.project);
       card.addEventListener("click", show);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
           show();
         }
       });

@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>联系我们 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="联系牵引力工作室：GitHub、Bilibili、QQ 群、邮箱。欢迎反馈与共建。">
+  <meta name="description" content="联系牵引力工作室：GitHub、Triton AIOS 仓库、Bilibili、QQ 群与邮箱。软件与产品线见 TractAGI（ai.ttlab.si）。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("pulltogether-theme");
       if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
@@ -18,46 +19,48 @@
   </script>
 </head>
 <body>
-  <div class="scanlines"></div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">
-        <img class="logo-img on-dark" src="LOGO_White.png" alt="牵引力工作室" width="38" height="38">
+      <a class="logo" href="index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
         <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
         <span class="logo-text">
           <span class="logo-cn">牵引力工作室</span>
           <span class="logo-en">TractLab</span>
         </span>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="products.html">项目</a>
         <a href="repository.html">生态</a>
         <a href="docs.html">文档</a>
-        <a href="contact.html" class="active">联系</a>
-        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">AI</a>
+        <a href="contact.html" class="active" aria-current="page">联系</a>
+        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-      </button>
-      <span class="status-chip"><span class="dot"></span>SYSTEM ONLINE</span>
-      <button class="nav-toggle" aria-label="菜单" type="button">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-tools">
+        <a class="status-chip" href="products.html#triton-aios"><span class="dot" aria-hidden="true"></span>Preview 0.1.0 已发布</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
+
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb">TractLab / CONTACT <span class="cur">// 联系</span></div>
+        <div class="breadcrumb">TractLab / Contact <span class="cur">// 联系</span></div>
         <h1>
           联系我们
-          <span class="en">COMMUNICATION CHANNELS</span>
+          <span class="en">Communication Channels</span>
         </h1>
-        <p>反馈 bug、提出建议、加入内测，或者只是来打个招呼——所有通道保持开放。</p>
+        <p>反馈 bug、提出建议、加入内测，或者只是来打个招呼——通道一直开着。</p>
       </div>
     </section>
 
@@ -69,31 +72,43 @@
             <div class="channel-grid">
               <a class="channel reveal" href="https://github.com/weilanfurry" target="_blank" rel="noopener">
                 <span class="ch-tag">ONLINE</span>
-                <span class="ch-icon">[ GH ]</span>
+                <span class="ch-icon">GH</span>
                 <span class="ch-name">GitHub</span>
                 <span class="ch-desc">github.com/weilanfurry</span>
               </a>
-              <a class="channel reveal" href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">
-                <span class="ch-tag">ONLINE</span>
-                <span class="ch-icon">[ BV ]</span>
-                <span class="ch-name">Bilibili</span>
-                <span class="ch-desc">space.bilibili.com/1911534718</span>
+              <a class="channel reveal" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">
+                <span class="ch-tag">已发布</span>
+                <span class="ch-icon">TA</span>
+                <span class="ch-name">Triton AIOS 仓库</span>
+                <span class="ch-desc">Issue / PR / 讨论</span>
+              </a>
+              <a class="channel reveal" href="https://ai.ttlab.si/" target="_blank" rel="noopener">
+                <span class="ch-tag">产品线</span>
+                <span class="ch-icon">AGI</span>
+                <span class="ch-name">TractAGI</span>
+                <span class="ch-desc">ai.ttlab.si · 软件与产品</span>
               </a>
               <a class="channel reveal" href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">
                 <span class="ch-tag">ONLINE</span>
-                <span class="ch-icon">[ QQ ]</span>
+                <span class="ch-icon">QQ</span>
                 <span class="ch-name">QQ 群</span>
                 <span class="ch-desc">qm.qq.com/q/hI5Wi8M3Qs</span>
               </a>
+              <a class="channel reveal" href="https://space.bilibili.com/3546823419496588" target="_blank" rel="noopener">
+                <span class="ch-tag">ONLINE</span>
+                <span class="ch-icon">BV</span>
+                <span class="ch-name">Bilibili</span>
+                <span class="ch-desc">space.bilibili.com/3546823419496588</span>
+              </a>
               <a class="channel reveal" href="mailto:uild913@outlook.com">
                 <span class="ch-tag">ONLINE</span>
-                <span class="ch-icon">[ @ ]</span>
+                <span class="ch-icon">@</span>
                 <span class="ch-name">Email</span>
                 <span class="ch-desc">uild913@outlook.com</span>
               </a>
-              <span class="channel reveal" style="cursor: default;">
+              <span class="channel is-wide reveal" style="cursor: default;">
                 <span class="ch-tag wait">COMING SOON</span>
-                <span class="ch-icon">[ GE ]</span>
+                <span class="ch-icon">GE</span>
                 <span class="ch-name">Gitee</span>
                 <span class="ch-desc">镜像仓库 · 稍后开放</span>
               </span>
@@ -101,21 +116,20 @@
           </div>
 
           <div class="form-panel reveal">
-            <h3>发送消息 / DIRECT MAIL</h3>
-            <p class="hint">表单将调用本地邮件客户端，发送至 uild913@outlook.com。</p>
+            <h3>发送消息</h3>
+            <p class="hint">表单会调用本机邮件客户端，发送至 uild913@outlook.com。</p>
             <form data-mailto="uild913@outlook.com">
               <div class="form-row">
-                <label for="f-subject">SUBJECT / 主题</label>
-                <input id="f-subject" name="subject" type="text" placeholder="例如：Triton AIOS 反馈" required>
+                <label for="f-subject">主题</label>
+                <input id="f-subject" name="subject" type="text" placeholder="例如：Triton AIOS 使用反馈" required>
               </div>
               <div class="form-row">
-                <label for="f-body">BODY / 内容</label>
+                <label for="f-body">内容</label>
                 <textarea id="f-body" name="body" placeholder="描述你的问题、建议或想参与的方向……" required></textarea>
               </div>
-              <button class="btn primary" type="submit" style="width: 100%; justify-content: center;">[ 生成邮件 ]</button>
+              <button class="btn primary" type="submit" style="width: 100%;">生成邮件</button>
               <p class="form-note">
-                &gt; 邮件发出后请留意回复；<br>
-                &gt; 产品 bug 建议优先在 GitHub 提交 Issue，便于追踪。
+                邮件发出后请留意回复；产品 bug 建议优先在 Triton AIOS 仓库提交 Issue，便于追踪。
               </p>
             </form>
           </div>
@@ -128,20 +142,20 @@
           </div>
           <div class="faq-grid">
             <div class="faq-item reveal">
-              <div class="q">产品收费吗？</div>
-              <div class="a">不收费。所有产品均计划开源免费，正式发布后代码将在 GitHub 公开。</div>
+              <div class="q">工作室和 TractAGI 是什么关系？</div>
+              <div class="a">同一个团队的两条线：工作室负责想法、原型与影像；TractAGI 负责软件与产品的对外交付与长期维护。</div>
+            </div>
+            <div class="faq-item reveal">
+              <div class="q">东西收费吗？</div>
+              <div class="a">工作室产出的代码与文档默认开源，Triton AIOS 采用 MIT 许可；由 TractAGI 交付的软件与产品，收费与授权以那边公布的为准。</div>
             </div>
             <div class="faq-item reveal">
               <div class="q">遇到 bug 怎么办？</div>
-              <div class="a">推荐在 GitHub 提交 Issue（附环境与复现步骤），或到 QQ 群直接反馈。</div>
+              <div class="a">推荐在 Triton AIOS 仓库提交 Issue（附环境与复现步骤），或到 QQ 群直接反馈。</div>
             </div>
             <div class="faq-item reveal">
               <div class="q">想参与开发可以吗？</div>
-              <div class="a">当然。产品正式开源后即可 Fork 提交 PR，也可以先到群里聊聊你的想法。</div>
-            </div>
-            <div class="faq-item reveal">
-              <div class="q">Gitee 什么时候开放？</div>
-              <div class="a">镜像仓库正在规划中，开放后会在官网与社区公告。</div>
+              <div class="a">可以。Triton AIOS 已经开源，直接 Fork 提交 PR；也可以先到群里聊聊你的想法。</div>
             </div>
           </div>
         </div>
@@ -150,16 +164,19 @@
 
     <section class="cta-band">
       <div class="container">
-        <div>
-          <h2>先看看项目和文档？</h2>
-          <p>动手之前，了解一下我们在做什么。</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn primary" href="products.html">[ 项目中心 ]</a>
-          <a class="btn amber" href="docs.html">[ 文档中心 ]</a>
+        <div class="cta-card reveal">
+          <div>
+            <h2>先看看项目和文档？</h2>
+            <p>动手之前，了解一下我们在做什么。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary arrow" href="products.html">想法与原型</a>
+            <a class="btn" href="docs.html">文档中心</a>
+          </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -167,51 +184,52 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html">
-            <img class="logo-img on-dark" src="LOGO_White.png" alt="牵引力工作室" width="38" height="38">
+            <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
             <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
             <span class="logo-text">
               <span class="logo-cn">牵引力工作室</span>
               <span class="logo-en">TractLab</span>
             </span>
           </a>
-          <p class="footer-about">开源软件工坊 · 以代码为牵引力，与同向的人一起发力。所有产品与文档开放可见。</p>
+          <p class="footer-about">开源创作工作室 · 提出想法、做出原型、拍成视频。软件与产品由 TractAGI 负责。</p>
         </div>
         <div class="footer-col">
-          <h4>NAV // 导航</h4>
+          <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
             <li><a href="products.html">项目</a></li>
             <li><a href="repository.html">生态</a></li>
             <li><a href="docs.html">文档</a></li>
             <li><a href="contact.html">联系</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">AI</a></li>
+            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>PROJECTS // 项目</h4>
+          <h4>项目</h4>
           <ul>
             <li><a href="products.html#triton-aios">Triton AIOS</a></li>
             <li><a href="products.html#hiwhy">何意味AI</a></li>
-            <li><a href="products.html#guessor">Guessor</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="products.html#guessor">Guessor</a></li>
             <li><a href="products.html#tranxet">Tranxet</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>CHANNEL // 通道</h4>
+          <h4>通道</h4>
           <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="https://space.bilibili.com/3546823419496588" target="_blank" rel="noopener">Bilibili</a></li>
             <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
             <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
-            <li><span class="plain">Nexabox 群 621482061</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">BUILD v1.0.0 // OPEN SOURCE</span>
+        <span class="ver">v1.3.0 · Triton AIOS Preview 0.1.0</span>
       </div>
     </div>
   </footer>

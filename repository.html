@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>生态 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="探索牵引力工作室生态：精选开发者、引力官方项目与 Roxet 项目。">
+  <meta name="description" content="牵引力工作室生态：精选开发者、引力官方项目与 Roxet 项目。Triton AIOS 已发布并以 MIT 许可开源。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
+    document.documentElement.classList.add("js");
     try {
       var t = localStorage.getItem("pulltogether-theme");
       if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
@@ -18,47 +19,50 @@
   </script>
 </head>
 <body>
-  <div class="scanlines"></div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">
-        <img class="logo-img on-dark" src="LOGO_White.png" alt="牵引力工作室" width="38" height="38">
+      <a class="logo" href="index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
         <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
         <span class="logo-text">
           <span class="logo-cn">牵引力工作室</span>
           <span class="logo-en">TractLab</span>
         </span>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="products.html">项目</a>
         <a href="repository.html" class="active" aria-current="page">生态</a>
         <a href="docs.html">文档</a>
         <a href="contact.html">联系</a>
-        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">AI</a>
+        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-      </button>
-      <span class="status-chip"><span class="dot"></span>SYSTEM ONLINE</span>
-      <button class="nav-toggle" aria-label="菜单" type="button">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-tools">
+        <a class="status-chip" href="products.html#triton-aios"><span class="dot" aria-hidden="true"></span>Preview 0.1.0 已发布</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
+
     <section class="page-hero ecosystem-hero">
       <div class="container">
-        <div class="breadcrumb">TractLab / ECOSYSTEM <span class="cur">// 生态</span></div>
-        <h1>生态<span class="en">THE ECOSYSTEM</span></h1>
-        <p>从开发者作品到官方项目，在这里认识牵引力生态。</p>
+        <div class="breadcrumb">TractLab / Ecosystem <span class="cur">// 生态</span></div>
+        <h1>生态<span class="en">The Ecosystem</span></h1>
+        <p>从开发者作品到官方项目，在这里认识牵引力生态：有人在做工具，有人在拍东西，也有人在折腾自己的小项目。</p>
       </div>
     </section>
 
     <div class="container ecosystem-layout">
+
       <section class="ecosystem-row reveal" aria-labelledby="featured-title">
         <div class="ecosystem-heading">
           <span class="ecosystem-index">01 / FEATURED DEVELOPERS</span>
@@ -72,6 +76,12 @@
             <span class="ecosystem-item-author">作者：天蔚</span>
             <span class="ecosystem-item-note">前往下载</span>
           </a>
+          <a class="ecosystem-item ecosystem-item-link" href="https://1838675209.share.123pan.cn/123pan/7FLYTd-k2O3d" target="_blank" rel="noopener noreferrer" aria-label="RZP2，作者 ZJQb0y，前往下载">
+            <span class="ecosystem-item-index">FEATURED / 02</span>
+            <h3>RZP2 <span aria-hidden="true">↗</span></h3>
+            <span class="ecosystem-item-author">作者：ZJQb0y</span>
+            <span class="ecosystem-item-note">前往下载</span>
+          </a>
         </div>
       </section>
 
@@ -79,36 +89,41 @@
         <div class="ecosystem-heading">
           <span class="ecosystem-index">02 / OFFICIAL</span>
           <h2 id="official-title">引力官方</h2>
-          <p>牵引力工作室项目</p>
+          <p>牵引力工作室的项目与长期维护的仓库</p>
         </div>
         <div class="ecosystem-items">
-          <article class="ecosystem-item">
+          <a class="ecosystem-item ecosystem-item-link" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener noreferrer" aria-label="Triton AIOS，已发布，前往 GitHub 仓库">
             <span class="ecosystem-item-index">OFFICIAL / 01</span>
+            <h3>Triton AIOS <span aria-hidden="true">↗</span></h3>
+            <span class="ecosystem-item-note">已发布 · 查看 GitHub 仓库</span>
+          </a>
+          <article class="ecosystem-item">
+            <span class="ecosystem-item-index">OFFICIAL / 02</span>
             <h3>UildWork 5</h3>
             <span class="ecosystem-item-note upcoming">即将推出</span>
           </article>
           <a class="ecosystem-item ecosystem-item-link" href="https://github.com/weilanfurry/UildWork-ZERO-2" target="_blank" rel="noopener noreferrer" aria-label="UildWork ZERO 2，前往 GitHub 仓库">
-            <span class="ecosystem-item-index">OFFICIAL / 02</span>
+            <span class="ecosystem-item-index">OFFICIAL / 03</span>
             <h3>UildWork ZERO 2 <span aria-hidden="true">↗</span></h3>
             <span class="ecosystem-item-note">查看 GitHub 仓库</span>
           </a>
           <article class="ecosystem-item">
-            <span class="ecosystem-item-index">OFFICIAL / 03</span>
+            <span class="ecosystem-item-index">OFFICIAL / 04</span>
             <h3>SpuerSwallow</h3>
             <span class="ecosystem-item-note">更多信息待补充</span>
           </article>
           <article class="ecosystem-item">
-            <span class="ecosystem-item-index">OFFICIAL / 04</span>
+            <span class="ecosystem-item-index">OFFICIAL / 05</span>
             <h3>PulWork2026</h3>
             <span class="ecosystem-item-note">更多信息待补充</span>
           </article>
           <a class="ecosystem-item ecosystem-item-link" href="https://github.com/weilanfurry/tranxet-compat" target="_blank" rel="noopener noreferrer" aria-label="RoxetOS，前往 GitHub 仓库">
-            <span class="ecosystem-item-index">OFFICIAL / 05</span>
+            <span class="ecosystem-item-index">OFFICIAL / 06</span>
             <h3>RoxetOS <span aria-hidden="true">↗</span></h3>
             <span class="ecosystem-item-note">查看 GitHub 仓库</span>
           </a>
           <article class="ecosystem-item">
-            <span class="ecosystem-item-index">OFFICIAL / 06</span>
+            <span class="ecosystem-item-index">OFFICIAL / 07</span>
             <h3>WaveTime</h3>
             <span class="ecosystem-item-note">更多信息待补充</span>
           </article>
@@ -126,7 +141,24 @@
           <p>仍在整理，敬请期待</p>
         </div>
       </section>
+
     </div>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <h2>想一起做点什么？</h2>
+            <p>Triton AIOS 的 Issue 与 PR 都开着，或者在群里直接聊。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary arrow" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a>
+            <a class="btn" href="contact.html">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -134,51 +166,52 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html">
-            <img class="logo-img on-dark" src="LOGO_White.png" alt="牵引力工作室" width="38" height="38">
+            <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
             <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
             <span class="logo-text">
               <span class="logo-cn">牵引力工作室</span>
               <span class="logo-en">TractLab</span>
             </span>
           </a>
-          <p class="footer-about">开源软件工坊 · 以代码为牵引力，与同向的人一起发力。所有产品与文档开放可见。</p>
+          <p class="footer-about">开源创作工作室 · 提出想法、做出原型、拍成视频。软件与产品由 TractAGI 负责。</p>
         </div>
         <div class="footer-col">
-          <h4>NAV // 导航</h4>
+          <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
             <li><a href="products.html">项目</a></li>
             <li><a href="repository.html">生态</a></li>
             <li><a href="docs.html">文档</a></li>
             <li><a href="contact.html">联系</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">AI</a></li>
+            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>PROJECTS // 项目</h4>
+          <h4>项目</h4>
           <ul>
             <li><a href="products.html#triton-aios">Triton AIOS</a></li>
             <li><a href="products.html#hiwhy">何意味AI</a></li>
-            <li><a href="products.html#guessor">Guessor</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="products.html#guessor">Guessor</a></li>
             <li><a href="products.html#tranxet">Tranxet</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>CHANNEL // 通道</h4>
+          <h4>通道</h4>
           <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="https://space.bilibili.com/3546823419496588" target="_blank" rel="noopener">Bilibili</a></li>
             <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
             <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
-            <li><span class="plain">Nexabox 群 621482061</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">BUILD v1.0.0 // OPEN SOURCE</span>
+        <span class="ver">v1.3.0 · Triton AIOS Preview 0.1.0</span>
       </div>
     </div>
   </footer>
