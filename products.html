@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>想法与原型 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="牵引力工作室在册的想法与原型：已发布的 Triton AIOS（Preview 0.1.0，MIT 开源），以及何意味AI、KiometAgent、Guessor 与 Tranxet。软件与产品由 TractAGI 负责。">
+  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（Preview 0.1.0）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TritonGlass。软件与产品由 TractAGI 负责。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -60,7 +60,7 @@
           想法与原型
           <span class="en">Ideas &amp; Prototypes</span>
         </h1>
-        <p>工作室在册的五个项目：Triton AIOS 已经发布，其余四个仍在验证。软件与产品的对外形态由 TractAGI 负责。</p>
+        <p>工作室在册的五个项目：Triton AIOS 与何意味AI 已经上线，其余三个在推进。软件与产品的对外形态由 TractAGI 负责。</p>
       </div>
     </section>
 
@@ -68,13 +68,12 @@
       <div class="container">
         <div class="status-line">
           <span aria-hidden="true">●</span>
-          Triton AIOS Preview 0.1.0 已发布（MIT 开源）· 仓库：
-          <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">github.com/weilanfurry/Triton-AIOS</a>
+          <span>已上线：Triton AIOS Preview 0.1.0（<a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub</a>）· 何意味AI HiWhy-V2.1（<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">Hugging Face</a>）</span>
         </div>
 
         <div class="section-head">
           <div class="section-label">Registry // 想法登记</div>
-          <h2>五个想法，<span class="accent">一个已经上线</span></h2>
+          <h2>五个想法，<span class="accent">两个已经上线</span></h2>
           <p class="section-desc">点击任意卡片查看方向、进度与公开资料。每个想法都从原型开始，验证过的那一个才继续往前做。</p>
         </div>
 
@@ -96,14 +95,14 @@
             </div>
           </article>
 
-          <article class="project-card reveal" id="hiwhy" data-project="hiwhy" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 何意味AI 项目详情">
+          <article class="project-card is-released reveal" id="hiwhy" data-project="hiwhy" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 何意味AI 项目详情">
             <div class="project-head">
               <h3>何意味AI</h3>
-              <span class="pill upcoming">即将发布</span>
+              <span class="pill released"><span class="dot" aria-hidden="true"></span>已上线</span>
             </div>
-            <p>专注古体诗创作的小模型，基底训练已完成，正在做发布前整理。</p>
+            <p>专注古体诗创作的小模型，HiWhy-V2.1 已在 Hugging Face 上线。</p>
             <div class="project-foot">
-              <span class="chips"><span class="chip">HiWhy</span><span class="chip">Poetry</span></span>
+              <span class="chips"><span class="chip">HiWhy</span><span class="chip">Poetry</span><span class="chip">v2.1</span></span>
               <span class="project-cta">查看详情</span>
             </div>
           </article>
@@ -120,26 +119,26 @@
             </div>
           </article>
 
-          <article class="project-card reveal" id="guessor" data-project="guessor" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 Guessor 项目详情">
+          <article class="project-card reveal" id="uildwork" data-project="uildwork" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 UildWork 项目详情">
             <div class="project-head">
-              <h3>Guessor</h3>
-              <span class="pill">验证中</span>
+              <h3>UildWork</h3>
+              <span class="pill">已开源</span>
             </div>
-            <p>Nexabox 旗下 AI 品牌 × 牵引力：模板给能力，应用空间给上下文，工作台给一双手。</p>
+            <p>Windows 控制台生产力工具集：一个 exe 装下任务清单、统计、秒表、时钟与番茄钟。</p>
             <div class="project-foot">
-              <span class="chips"><span class="chip">Desktop Agent</span><span class="chip">Nexabox</span></span>
+              <span class="chips"><span class="chip">C++</span><span class="chip">Console</span><span class="chip">GPL-3.0</span></span>
               <span class="project-cta">查看详情</span>
             </div>
           </article>
 
-          <article class="project-card reveal" id="tranxet" data-project="tranxet" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 Tranxet 项目详情">
+          <article class="project-card reveal" id="tritonglass" data-project="tritonglass" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 TritonGlass 项目详情">
             <div class="project-head">
-              <h3>Tranxet</h3>
-              <span class="pill">验证中</span>
+              <h3>TritonGlass</h3>
+              <span class="pill">筹备中</span>
             </div>
-            <p>面向 RoxetOS 的兼容层，集成 LayStore，把应用迁移与分发一次做完。</p>
+            <p>和 AI 眼镜有关的一个新方向，还很早期——先留个名字，做出来再说。</p>
             <div class="project-foot">
-              <span class="chips"><span class="chip">Compat</span><span class="chip">LayStore</span></span>
+              <span class="chips"><span class="chip">AI Glasses</span><span class="chip">Teaser</span></span>
               <span class="project-cta">查看详情</span>
             </div>
           </article>
@@ -201,8 +200,8 @@
             <li><a href="products.html#triton-aios">Triton AIOS</a></li>
             <li><a href="products.html#hiwhy">何意味AI</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
-            <li><a href="products.html#guessor">Guessor</a></li>
-            <li><a href="products.html#tranxet">Tranxet</a></li>
+            <li><a href="products.html#uildwork">UildWork</a></li>
+            <li><a href="products.html#tritonglass">TritonGlass</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -210,7 +209,7 @@
           <ul>
             <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://space.bilibili.com/3546823419496588" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
             <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
             <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
@@ -220,7 +219,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.3.0 · Triton AIOS Preview 0.1.0</span>
+        <span class="ver">v1.4.0 · Triton AIOS Preview 0.1.0</span>
       </div>
     </div>
   </footer>
@@ -240,6 +239,7 @@
       </div>
       <div class="modal-links" id="modal-links">
         <a class="btn small primary" data-kind="repo" rel="noopener">GitHub 仓库</a>
+        <a class="btn small primary" data-kind="model" rel="noopener">Hugging Face</a>
         <a class="btn small" data-kind="download" rel="noopener">下载</a>
         <a class="btn small" data-kind="site" rel="noopener noreferrer">项目网站</a>
         <a class="btn small" data-kind="docs">项目文档</a>
@@ -282,23 +282,24 @@
       "hiwhy": {
         id: "ID // E-HW",
         title: "何意味AI",
-        sub: "HIWHY // 专注古体诗创作的 AI 模型",
-        tags: ["AI", "Poetry", "HiWhy", "即将发布"],
+        sub: "HIWHY // 专注古体诗创作的 AI 模型 · V2.1",
+        tags: ["AI", "Poetry", "HiWhy", "V2.1", "已上线"],
         specs: [
           ["定位", "纯古体诗模型"],
-          ["英文名", "HiWhy"],
-          ["进度", "基底训练已完成 · 即将发布"],
-          ["规格与开放方式", "待公布"]
+          ["版本", "HiWhy-V2.1"],
+          ["上线平台", "Hugging Face"],
+          ["状态", "已上线"]
         ],
         links: {
+          model: "https://huggingface.co/PathinkOfficial/HiWhy-V2.1",
           download: null,
-          site: "https://ai.pulltogether.cc/hiwhy",
+          site: null,
           repo: null,
           docs: null
         },
         desc: [
           "何意味 HiWhy 专注于把想表达的意思写成合格的古体诗。它围绕字数、平仄、押韵和对仗等规则设计，不承担通用对话任务。",
-          "项目页面显示基底训练已完成，正进行发布前的整理与验证；具体发布时间、模型规格和开放方式尚未公布。"
+          "HiWhy-V2.1 已经在 Hugging Face 上线，模型页见 <a href=\"https://huggingface.co/PathinkOfficial/HiWhy-V2.1\" target=\"_blank\" rel=\"noopener\">PathinkOfficial/HiWhy-V2.1</a>。"
         ]
       },
       "kiometagent": {
@@ -323,50 +324,50 @@
           "重点方向是让国家决策由 AI 驱动：军事行动、结盟谈判与领土发展都不再依赖手动操作，而是观察 AI 之间的战争与合作如何改写版图。当前处于研发阶段，规划与进展将随文档陆续公开。"
         ]
       },
-      "guessor": {
-        id: "ID // B-GS",
-        title: "Guessor",
-        sub: "NEXABOX 旗下 AI 品牌 × 牵引力工作室 // 桌面 Agent 软件",
-        tags: ["AI", "Nexabox", "Desktop Agent", "Beta 1"],
+      "uildwork": {
+        id: "ID // B-UW",
+        title: "UildWork",
+        sub: "WINDOWS CONSOLE TOOLKIT // 一个 exe 装下全部工具",
+        tags: ["C++", "Console", "GPL-3.0", "已开源"],
         specs: [
-          ["品牌归属", "Nexabox 旗下 AI 品牌"],
-          ["合作方", "牵引力工作室 TractLab"],
-          ["形态", "桌面 Agent 软件"],
-          ["核心模块", "模板 · 应用空间 · 工作台"],
-          ["公开版本", "Beta 1（精简版）"],
-          ["状态", "验证中 · 未上线"]
+          ["形态", "Windows 控制台工具集"],
+          ["技术栈", "C++ · MinGW-w64"],
+          ["当前版本", "ZERO v4.0"],
+          ["许可", "GPL-3.0"],
+          ["状态", "已开源"]
         ],
         links: {
+          repo: "https://github.com/weilanfurry/UildWork-ZERO-2",
+          model: null,
           download: null,
-          repo: null,
           site: null,
-          docs: "docs/guessor.html"
+          docs: null
         },
         desc: [
-          "Guessor 是 <strong>Nexabox 旗下的 AI 品牌</strong>，与 <strong>牵引力工作室合作</strong> 推出的桌面 Agent 软件：用<strong>模板</strong>把可复用的能力交给它，用<strong>应用空间</strong>让它长期管理一个项目，用<strong>工作台</strong>让它在授权下直接操作电脑。",
-          "项目最终可以一键生成可运行的动态应用，或一份可分享的单文件报告；执行过程可见、可中断、可撤销。公开资料为 Beta 1 精简版，完整方案见<a href=\"docs/guessor.html\">项目设计报告</a>；品牌方 Nexabox 官网：<a href=\"https://nexabox.de\" target=\"_blank\" rel=\"noopener\">nexabox.de</a>，研发群 QQ 621482061。"
+          "UildWork 是一个 Windows 控制台生产力工具集：一份可执行文件承载全部工具，通过子命令分发——任务清单、图表统计、智能秒表、实时时钟、正计时、倒计时、小闹钟、番茄钟都在里面。",
+          "同时保留旧版独立 exe 的编译目标，安装包与 .udf 文件关联不需要改动；源码以 GPL-3.0 开放，用 build.ps1 配合 MinGW 一键编译。仓库：<a href=\"https://github.com/weilanfurry/UildWork-ZERO-2\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/UildWork-ZERO-2</a>。"
         ]
       },
-      "tranxet": {
-        id: "ID // C-TX",
-        title: "Tranxet",
-        sub: "ROXETOS COMPAT + LAYSTORE // 系统兼容层",
-        tags: ["Compat", "Store", "RoxetOS"],
+      "tritonglass": {
+        id: "ID // C-TG",
+        title: "TritonGlass",
+        sub: "AI GLASSES // 早期方向 · 细节先保留",
+        tags: ["AI Glasses", "Early", "筹备中"],
         specs: [
-          ["形态", "系统兼容层"],
-          ["目标", "应用无缝迁移"],
-          ["已集成", "LayStore 应用商店"],
-          ["状态", "验证中 · 未上线"]
+          ["方向", "AI 眼镜"],
+          ["阶段", "早期筹备"],
+          ["细节", "暂不公开"]
         ],
         links: {
+          model: null,
+          repo: null,
           download: null,
-          repo: "https://github.com/weilanfurry/tranxet-compat",
           site: null,
-          docs: "docs/tranxet.html"
+          docs: null
         },
         desc: [
-          "从 RoxetOS v1 中提取出的独立兼容层：启动后无需登录即可进入桌面，把 Python、HTML、Flask 应用放进 sys/ 目录就能运行，并完整支持 RoxetOS SDK。",
-          "已内置云盘、终端、应用商店、浏览器代理、设置、计算器、便签等应用；支持免登录 guest 会话、三种应用格式（文件夹 / 单文件 / Flask 单文件）、桌面弹窗运行与进程树级服务管理。源码已公开，欢迎 Fork 与贡献。"
+          "TritonGlass 是工作室在 AI 眼镜方向上的一个新想法，目前还在很早期的阶段：先定下名字，把方向记下来。",
+          "具体形态、能做什么、什么时候能看到，暂时都先不说——等做出来再一起看。"
         ]
       }
     };

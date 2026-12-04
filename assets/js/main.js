@@ -236,6 +236,12 @@
         }
       });
 
+      // 没有任何外链时（例如只透露方向的早期项目），整条按钮栏也一并隐藏
+      const visibleLinks = Array.from(modalLinks.querySelectorAll("[data-kind]")).filter(
+        (link) => !link.hidden
+      ).length;
+      modalLinks.hidden = visibleLinks === 0;
+
       modalDesc.innerHTML = (data.desc || []).map((p) => `<p>${p}</p>`).join("");
 
       overlay.classList.add("open");
