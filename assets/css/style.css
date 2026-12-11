@@ -1613,6 +1613,28 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   text-underline-offset: 3px;
 }
 
+/* 文档里的按钮：沿用站内按钮外观，不继承正文链接的下划线与强调色 */
+.doc-panel a.btn {
+  color: var(--txt);
+  text-decoration: none;
+}
+
+.doc-panel a.btn.primary {
+  color: var(--accent-ink);
+}
+
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 20px;
+}
+
+.doc-actions a.btn {
+  font-size: 13.5px;
+}
+
 .doc-panel code {
   padding: 1px 6px;
   border-radius: 6px;

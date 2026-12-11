@@ -1,0 +1,167 @@
+﻿{
+  "logLines": 4682,
+  "feedMessages": 1142,
+  "feedDelivered": 1086,
+  "feedUndelivered": 56,
+  "startedAt": "2026-12-11T15:26:36.000Z",
+  "endedAt": "2026-12-11T15:47:13.000Z",
+  "durationMinutes": 20.6,
+  "ais": [
+    {
+      "name": "Wei",
+      "states": 387,
+      "actions": {
+        "relocate_ruler": 97,
+        "expand": 180,
+        "upgrade": 19,
+        "supply": 6,
+        "alliance": 33,
+        "betray": 20,
+        "attack": 26
+      },
+      "dmsSent": 368,
+      "dmsReceived": 287,
+      "drops": 0,
+      "deaths": 1,
+      "inboxReads": 3033,
+      "errors": 2,
+      "phases": {
+        "build": 4,
+        "attack": 379,
+        "pressure": 4
+      },
+      "dmTo": {
+        "Shu": 180,
+        "Wu": 188
+      },
+      "dmFrom": {
+        "Shu": 136,
+        "Wu": 151
+      },
+      "first": {
+        "towers": 1,
+        "score": 0,
+        "force": 1,
+        "phase": "build",
+        "supply": 0,
+        "kingThreat": true,
+        "allies": 0,
+        "actions": 1
+      },
+      "last": {
+        "towers": 58,
+        "score": 74,
+        "force": 374,
+        "phase": "attack",
+        "supply": 3,
+        "kingThreat": true,
+        "allies": 0,
+        "actions": 24
+      }
+    },
+    {
+      "name": "Shu",
+      "states": 386,
+      "actions": {
+        "relocate_ruler": 14,
+        "expand": 224,
+        "supply": 25,
+        "alliance": 66,
+        "betray": 15,
+        "attack": 37
+      },
+      "dmsSent": 355,
+      "dmsReceived": 393,
+      "drops": 0,
+      "deaths": 1,
+      "inboxReads": 3038,
+      "errors": 3,
+      "phases": {
+        "build": 4,
+        "pressure": 12,
+        "attack": 370
+      },
+      "dmTo": {
+        "Wu": 219,
+        "Wei": 136
+      },
+      "dmFrom": {
+        "Wu": 213,
+        "Wei": 180
+      },
+      "first": {
+        "towers": 1,
+        "score": 0,
+        "force": 1,
+        "phase": "build",
+        "supply": 0,
+        "kingThreat": true,
+        "allies": 0,
+        "actions": 1
+      },
+      "last": {
+        "towers": 167,
+        "score": 201,
+        "force": 559,
+        "phase": "attack",
+        "supply": 13,
+        "kingThreat": false,
+        "allies": 1,
+        "actions": 14
+      }
+    },
+    {
+      "name": "Wu",
+      "states": 386,
+      "actions": {
+        "expand": 171,
+        "upgrade": 20,
+        "supply": 13,
+        "relocate_ruler": 17,
+        "alliance": 60,
+        "betray": 46,
+        "attack": 46,
+        "wait": 8
+      },
+      "dmsSent": 364,
+      "dmsReceived": 407,
+      "drops": 0,
+      "deaths": 1,
+      "inboxReads": 3019,
+      "errors": 2,
+      "phases": {
+        "build": 4,
+        "pressure": 6,
+        "attack": 376
+      },
+      "dmTo": {
+        "Shu": 213,
+        "Wei": 151
+      },
+      "dmFrom": {
+        "Shu": 219,
+        "Wei": 188
+      },
+      "first": {
+        "towers": 1,
+        "score": 0,
+        "force": 1,
+        "phase": "build",
+        "supply": 0,
+        "kingThreat": false,
+        "allies": 0,
+        "actions": 1
+      },
+      "last": {
+        "towers": 106,
+        "score": 130,
+        "force": 403,
+        "phase": "attack",
+        "supply": 10,
+        "kingThreat": false,
+        "allies": 2,
+        "actions": 4
+      }
+    }
+  ]
+}

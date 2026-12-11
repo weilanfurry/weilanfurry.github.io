@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>想法与原型 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（Preview 0.1.0）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TritonGlass。软件与产品由 TractAGI 负责。">
+  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（Preview 0.1.0）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TailGlass。软件与产品由 TractAGI 负责。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -110,11 +110,11 @@
           <article class="project-card reveal" id="kiometagent" data-project="kiometagent" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 KiometAgent 项目详情">
             <div class="project-head">
               <h3>KiometAgent</h3>
-              <span class="pill">验证中</span>
+              <span class="pill">对局公开</span>
             </div>
-            <p>AI 策略沙盘：由 AI 操控不同国家，自主开战、结盟与扩张地盘。</p>
+            <p>AI 策略沙盘：三个 AI 国家同场 20.6 分钟，自主开战、结盟与扩张地盘，首场实录与日志已公开。</p>
             <div class="project-foot">
-              <span class="chips"><span class="chip">Strategy</span><span class="chip">Game</span></span>
+              <span class="chips"><span class="chip">Strategy</span><span class="chip">Game</span><span class="chip">LLM Agent</span></span>
               <span class="project-cta">查看详情</span>
             </div>
           </article>
@@ -131,9 +131,9 @@
             </div>
           </article>
 
-          <article class="project-card reveal" id="tritonglass" data-project="tritonglass" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 TritonGlass 项目详情">
+          <article class="project-card reveal" id="tailglass" data-project="tailglass" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 TailGlass 项目详情">
             <div class="project-head">
-              <h3>TritonGlass</h3>
+              <h3>TailGlass</h3>
               <span class="pill">筹备中</span>
             </div>
             <p>和 AI 眼镜有关的一个新方向，还很早期——先留个名字，做出来再说。</p>
@@ -201,7 +201,7 @@
             <li><a href="products.html#hiwhy">何意味AI</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
             <li><a href="products.html#uildwork">UildWork</a></li>
-            <li><a href="products.html#tritonglass">TritonGlass</a></li>
+            <li><a href="products.html#tailglass">TailGlass</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -240,7 +240,7 @@
       <div class="modal-links" id="modal-links">
         <a class="btn small primary" data-kind="repo" rel="noopener">GitHub 仓库</a>
         <a class="btn small primary" data-kind="model" rel="noopener">Hugging Face</a>
-        <a class="btn small" data-kind="download" rel="noopener">下载</a>
+        <a class="btn small" data-kind="download" rel="noopener">下载数据</a>
         <a class="btn small" data-kind="site" rel="noopener noreferrer">项目网站</a>
         <a class="btn small" data-kind="docs">项目文档</a>
       </div>
@@ -306,22 +306,25 @@
         id: "ID // A-KA",
         title: "KiometAgent",
         sub: "AI STRATEGY GAME // 由 AI 操控国家的战争沙盘",
-        tags: ["Game", "AI", "Strategy"],
+        tags: ["Game", "AI", "Strategy", "对局公开"],
         specs: [
           ["形态", "AI 策略游戏"],
           ["玩法", "AI 控制国家 · 战争 / 合作 / 地盘扩张"],
-          ["原型", "Kiomet 改版"],
-          ["状态", "验证中 · 未上线"]
+          ["原型", "Kiomet 改版（Rust 服务端 + 导演台）"],
+          ["首场实验", "2026-12-11 · 3 个 AI 国家 · 20.6 分钟 · 1159 次决策"],
+          ["状态", "实验阶段 · 对局实录已公开"]
         ],
         links: {
-          download: null,
+          download: "docs/kiomet-runs/run-2026-12-11.zip",
           repo: null,
           site: null,
           docs: "docs/kiometagent.html"
         },
         desc: [
           "基于 Kiomet 的 AI 策略游戏改版：由 AI 控制不同国家，在实时推进的世界中自主开展战争、合作与地盘扩张，让玩家观察 AI 国家之间的博弈。",
-          "重点方向是让国家决策由 AI 驱动：军事行动、结盟谈判与领土发展都不再依赖手动操作，而是观察 AI 之间的战争与合作如何改写版图。当前处于研发阶段，规划与进展将随文档陆续公开。"
+          "每个国家每 3 秒拿到一段 3–6 KB 的局势观测（己方塔、边境目标、可见玩家、当轮合法动作、只属于自己的私聊），回一行 JSON 选出一个动作：扩张、进攻、拉供给线、升级、搬王、结盟、背刺、远程打击或观望。同一模型配不同 <code>persona</code> 与温度，就能跑出不同打法。",
+          "首场实验（2026-12-11）由 <code>deepseek-v4-flash</code> 分饰魏、蜀、吴三家跑了 20.6 分钟：蜀靠 59% 扩张拿到 167 塔赢下这一局，吴 46 次背刺最投机，魏把 25% 的决策花在搬王上；159 次结盟、81 次背刺、0 次灭国。完整实录见 <a href=\"docs/kiometagent-run-2026-12-11.html\">三国博弈实录</a>。",
+          "「下载」按钮获取的是那场实验的完整原始数据 ZIP（game.log / ai_feed.jsonl / summary.json / ai_configs.json，API Key 已脱敏）。仓库暂未公开，文档与数据先行。"
         ]
       },
       "uildwork": {
@@ -348,9 +351,9 @@
           "同时保留旧版独立 exe 的编译目标，安装包与 .udf 文件关联不需要改动；源码以 GPL-3.0 开放，用 build.ps1 配合 MinGW 一键编译。仓库：<a href=\"https://github.com/weilanfurry/UildWork-ZERO-2\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/UildWork-ZERO-2</a>。"
         ]
       },
-      "tritonglass": {
+      "tailglass": {
         id: "ID // C-TG",
-        title: "TritonGlass",
+        title: "TailGlass",
         sub: "AI GLASSES // 早期方向 · 细节先保留",
         tags: ["AI Glasses", "Early", "筹备中"],
         specs: [
@@ -366,7 +369,7 @@
           docs: null
         },
         desc: [
-          "TritonGlass 是工作室在 AI 眼镜方向上的一个新想法，目前还在很早期的阶段：先定下名字，把方向记下来。",
+          "TailGlass 是工作室在 AI 眼镜方向上的一个新想法，目前还在很早期的阶段：先定下名字，把方向记下来。",
           "具体形态、能做什么、什么时候能看到，暂时都先不说——等做出来再一起看。"
         ]
       }

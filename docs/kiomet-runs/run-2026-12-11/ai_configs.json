@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Wei",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-v4-flash",
+    "wire_api": "responses",
+    "api_key": "sk-REDACTED",
+    "interval_secs": 3,
+    "temperature": 0.5,
+    "max_tokens": 300,
+    "reasoning_effort": "none"
+  },
+  {
+    "name": "Shu",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-v4-flash",
+    "wire_api": "responses",
+    "api_key": "sk-REDACTED",
+    "interval_secs": 3,
+    "temperature": 0.7,
+    "max_tokens": 300,
+    "reasoning_effort": "none"
+  },
+  {
+    "name": "Wu",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-v4-flash",
+    "wire_api": "responses",
+    "api_key": "sk-REDACTED",
+    "interval_secs": 3,
+    "temperature": 0.9,
+    "max_tokens": 300,
+    "reasoning_effort": "none"
+  }
+]
