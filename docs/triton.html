@@ -38,7 +38,7 @@
         <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
       </nav>
       <div class="header-tools">
-        <a class="status-chip" href="../products.html#triton-aios"><span class="dot" aria-hidden="true"></span>Preview 0.1.0 已发布</a>
+        <a class="status-chip" href="../products.html#triton-aios"><span class="dot" aria-hidden="true"></span>v5.0 正式版已上线</a>
         <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -58,7 +58,7 @@
           Triton AIOS 复刻方案
           <span class="en">BETA 2.5 // DESIGN SPEC</span>
         </h1>
-        <p>完整设计方案：整体架构、通信协议、原子工具箱与 SDK 设计（Beta 2.5）。产品已发布 Preview 0.1.0。</p>
+        <p>完整设计方案：整体架构、通信协议、原子工具箱与 SDK 设计（Beta 2.5）。产品已上线 v5.0 正式版。</p>
       </div>
     </section>
 
@@ -95,7 +95,7 @@
           </ul>
         </nav>
         <div class="doc-panel">
-          <div class="status-line"><span aria-hidden="true">●</span>已发布 · Preview 0.1.0 · 本文为设计方案（Beta 2.5），实现与源码见 <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub 仓库</a> ｜源文档：<a href="../Triton_AIOS_复刻方案_Beta2.5.md">Triton_AIOS_复刻方案_Beta2.5.md</a></div>
+          <div class="status-line"><span aria-hidden="true">●</span>已上线 · v5.0 正式版 · 本文为设计方案（Beta 2.5），实现与源码见 <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub 仓库</a> ｜源文档：<a href="../Triton_AIOS_复刻方案_Beta2.5.md">Triton_AIOS_复刻方案_Beta2.5.md</a></div>
 <blockquote class="doc-quote">文档版本：Beta 2.5<br>最后更新：2026年8月<br>变更说明：Beta 2 在 v1.0 基础上整合两大核心机制——<strong>动态表单返回机制</strong>与<strong>原子工具箱</strong>，并据此重构通信协议、SDK 接口与架构关系图，删除全部"预设 API"相关设计。Beta 2.5 进一步补充三处细节：<strong>8.2 节明确 handle 返回结构（steps 与视图并行）</strong>、<strong>8.2 节新增 <code>context.tool_results</code> 格式定义</strong>、<strong>6.3 节新增 actions 回传路由机制</strong>。</blockquote><section id="ch-1"><h2>一、概述</h2><h3>1.1 项目定位</h3><p>Triton AIOS 是一个 AI Native 桌面操作系统原型。它的核心思想是：</p><ul><li>用户通过自然语言与系统交互</li><li>系统由一个大模型驱动的主控和若干专业子 Agent（应用）组成</li><li>每个子 Agent 是一个独立的小 AI，拥有自己的 GUI 与执行能力</li><li>子 Agent 之间通过主控协调，互不干扰</li><li><strong>系统不预设任何高级 API</strong>：只提供原子工具，由小 AI 自主规划组合完成任务</li><li><strong>系统不解析业务数据</strong>：只负责按 <code>view_type</code> 渲染 UI、按 <code>actions</code> 生成交互控件、转发操作请求</li></ul><h3>1.2 设计原则</h3><div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>原则</th><th>说明</th></tr></thead><tbody><tr><td>AI 只动嘴，代码只动手</td><td>所有 AI（主控和小 Agent）只输出 JSON 指令，真正的系统操作由代码执行器安全执行</td></tr><tr><td>应用即文件夹</td><td>每个应用是一个独立目录，包含自己的前后端代码与小 AI 提示词</td></tr><tr><td>进程级隔离</td><td>每个应用运行在独立进程中，互不影响</td></tr><tr><td>通信标准化</td><td>所有通信遵循统一的 JSON 协议（含 <code>view_type</code> / <code>actions</code> / <code>steps</code>）</td></tr><tr><td>GUI 由系统渲染</td><td>小 AI 返回 <code>view_type</code> + <code>data</code>，系统按视图类型渲染，应用不再自己写 HTML</td></tr><tr><td><strong>原子工具，自由组合</strong></td><td>系统只提供原子工具（HTTP、文件、命令等），不预设高级 API；小 AI 自己规划如何组合</td></tr><tr><td><strong>数据不透明</strong></td><td>系统不解析 <code>data</code> 内容，只负责展示与转发，业务语义完全由小 AI 决定</td></tr><tr><td>语音原生支持</td><td>语音输入与语音播报作为一等公民</td></tr></tbody></table></div><h3>1.3 与 v1.0 的关键差异</h3><div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>维度</th><th>v1.0（预设 API 模式）</th><th>Beta 2（原子工具模式）</th></tr></thead><tbody><tr><td>应用能力声明</td><td>开发者在 <code>capabilities</code> 中硬编码 <code>action</code>/<code>params</code></td><td>小 AI 运行时自主规划 <code>steps</code>，无预设能力清单</td></tr><tr><td>UI 渲染</td><td>应用 <code>render()</code> 返回完整 HTML</td><td>小 AI 返回 <code>view_type</code> + <code>data</code>，系统统一渲染</td></tr><tr><td>交互控件</td><td>应用自行实现按钮/表单</td><td>小 AI 通过 <code>actions</code> 声明，系统统一生成</td></tr><tr><td>工具调用</td><td>应用调用自己的 <code>/api/*</code> 路由</td><td>小 AI 调用系统提供的原子工具接口</td></tr><tr><td>环境感知</td><td>应用读环境变量</td><td>系统启动时为小 AI 注入上下文（角色/工作目录/状态）</td></tr></tbody></table></div></section><section id="ch-2"><h2>二、整体架构</h2><h3>2.1 四层架构</h3><div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>层级</th><th>名称</th><th>职责</th></tr></thead><tbody><tr><td>第 1 层</td><td>桌面层</td><td>窗口管理、任务栏、应用图标、系统托盘、<strong>统一视图渲染器</strong></td></tr><tr><td>第 2 层</td><td>主控层</td><td>意图理解、任务拆解、Agent 调度、会话记忆、<strong>上下文注入</strong></td></tr><tr><td>第 3 层</td><td>应用层</td><td>各专业小 AI（音乐、代码、系统控制等），独立进程，<strong>自主规划工具组合</strong></td></tr><tr><td>第 4 层</td><td>工具层</td><td><strong>原子工具箱</strong>：HTTP 请求、文件读写、系统命令等，不预设高级 API</td></tr></tbody></table></div><h3>2.2 核心模块关系</h3><div class="code-block"><div class="code-head"><span>TXT</span><span>CODE</span></div><pre><code data-lang="text"> 用户 ──┬── 语音输入 ──┐
       │             ▼
       ├── 键盘输入 ──┼──▶ 桌面（窗口/任务栏/视图渲染器）
@@ -560,7 +560,7 @@ if __name__ == '__main__':
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.4.0 · Triton AIOS Preview 0.1.0</span>
+        <span class="ver">v1.5.0 · Triton AIOS v5.0 正式版</span>
       </div>
     </div>
   </footer>

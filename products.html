@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>想法与原型 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（Preview 0.1.0）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TailGlass。软件与产品由 TractAGI 负责。">
+  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（v5.0 正式版）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TailGlass。软件与产品由 TractAGI 负责。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -39,7 +39,7 @@
         <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
       </nav>
       <div class="header-tools">
-        <a class="status-chip" href="#triton-aios"><span class="dot" aria-hidden="true"></span>Preview 0.1.0 已发布</a>
+        <a class="status-chip" href="#triton-aios"><span class="dot" aria-hidden="true"></span>v5.0 正式版已上线</a>
         <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -68,7 +68,7 @@
       <div class="container">
         <div class="status-line">
           <span aria-hidden="true">●</span>
-          <span>已上线：Triton AIOS Preview 0.1.0（<a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub</a>）· 何意味AI HiWhy-V2.1（<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">Hugging Face</a>）</span>
+          <span>已上线：Triton AIOS v5.0 正式版（<a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub</a>）· 何意味AI HiWhy-V2.1（<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">Hugging Face</a>）</span>
         </div>
 
         <div class="section-head">
@@ -84,7 +84,7 @@
               <h3>Triton AIOS</h3>
               <span class="pill released"><span class="dot" aria-hidden="true"></span>已发布</span>
             </div>
-            <p>LLM Agent OS：把对话、技能、应用与本地文件放进同一张桌面。Preview 0.1.0 已开源，产品化由 TractAGI 承接。</p>
+            <p>LLM Agent OS：把对话、技能、应用与本地文件放进同一张桌面。v5.0 正式版已开源上线，产品化由 TractAGI 承接。</p>
             <div class="project-foot">
               <span class="chips">
                 <span class="chip">Agent OS</span>
@@ -219,7 +219,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.4.0 · Triton AIOS Preview 0.1.0</span>
+        <span class="ver">v1.5.0 · Triton AIOS v5.0 正式版</span>
       </div>
     </div>
   </footer>
@@ -256,15 +256,15 @@
       "triton-aios": {
         id: "ID // D-TA",
         title: "Triton AIOS",
-        sub: "LLM AGENT OS // AI 原生桌面 · Preview 0.1.0",
-        tags: ["Agent OS", "FastAPI", "VeliUI", "MIT", "已发布"],
+        sub: "LLM AGENT OS // AI 原生桌面 · v5.0 正式版",
+        tags: ["Agent OS", "FastAPI", "VeliUI", "MIT", "v5.0 正式版"],
         specs: [
           ["形态", "AI 原生桌面（本地运行）"],
           ["技术栈", "Python 3.11+ · FastAPI"],
-          ["版本", "Preview 0.1.0"],
-          ["发布日期", "2026-10-23"],
+          ["版本", "v5.0 正式版"],
+          ["发布日期", "2026-12-18"],
           ["许可", "MIT"],
-          ["状态", "已发布"]
+          ["状态", "已上线"]
         ],
         links: {
           repo: "https://github.com/weilanfurry/Triton-AIOS",
@@ -273,8 +273,9 @@
           docs: "docs/triton.html"
         },
         desc: [
-          "Triton AIOS 是一个可本地运行的 AI 桌面原型：一条对话就是系统入口，可以自然聊天，也可以让它调用技能完成具体任务；技能按对话隔离，AI 能直接写出可运行的网页应用，也能改写自己的界面。",
-          "Preview 0.1.0 已发布并在 GitHub 以 MIT 许可开源：内置 AI 写应用、系统界面、联网搜索、添加技能四个技能，对话、文件与配置都保存在本机。运行环境为 Python 3.11+，双击 run_preview.bat 即可启动。",
+          "Triton AIOS 是一个可本地运行的 AI 原生桌面：一条对话就是系统入口，可以自然聊天，也可以让它调用技能完成具体任务；技能按对话隔离，AI 能直接写出可运行的网页应用，也能改写自己的界面。",
+          "v5.0 正式版已于 2026-12-18 更新并在 GitHub 以 MIT 许可开源：新增编码 Agent（装依赖、改多文件、跑起来、看报错再修，全程有真实回执）、右上角控制中心（计时器 / 秒表 / 计数器 / 清单等可交互卡片，支持 AI 卡片与插件）；内置技能扩充到六个——编码 Agent、AI 写应用、系统界面、控制中心、联网搜索、添加技能。",
+          "运行环境为 Python 3.11+，双击 run_preview.bat 即可启动，对话、文件与配置都保存在本机；发行包不包含聊天记录、个人文件或 API Key，首次启动会看到一组示例对话。",
           "设计方案（Beta 2.5）记录了整体架构、通信协议、原子工具箱与 SDK 设计，见<a href=\"docs/triton.html\">项目文档</a>；仓库地址：<a href=\"https://github.com/weilanfurry/Triton-AIOS\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/Triton-AIOS</a>。",
           "Triton AIOS 是工作室「想法 → 原型」路径的一次完整落地；产品化、对外交付与长期维护由 <a href=\"https://ai.ttlab.si/\" target=\"_blank\" rel=\"noopener\">TractAGI</a> 承接。"
         ]
