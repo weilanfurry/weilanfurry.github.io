@@ -269,4 +269,110 @@
       });
     });
   }
+
+  /* ---------- 下载提取码弹层 ---------- */
+
+  const dlOverlay = document.getElementById("download-modal");
+
+  if (dlOverlay) {
+    const dlModal = dlOverlay.querySelector(".modal");
+    const dlClose = dlOverlay.querySelector(".modal-close");
+    const dlId = document.getElementById("dl-id");
+    const dlTitle = document.getElementById("dl-title");
+    const dlSub = document.getElementById("dl-sub");
+    const dlTags = document.getElementById("dl-tags");
+    const dlPwd = document.getElementById("dl-pwd");
+    const dlCopy = document.getElementById("dl-copy");
+    const dlGo = document.getElementById("dl-go");
+    const dlDesc = document.getElementById("dl-desc");
+    const downloads = window.TRACTLAB_DOWNLOADS || {};
+    let dlLastFocused = null;
+    let copyTimer = 0;
+
+    const fallbackCopy = (text) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    };
+
+    const closeDownload = () => {
+      if (!dlOverlay.classList.contains("open")) return;
+      dlOverlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      if (dlLastFocused && typeof dlLastFocused.focus === "function") dlLastFocused.focus();
+    };
+
+    const openDownload = (key) => {
+      const data = downloads[key];
+      if (!data) return;
+
+      dlLastFocused = document.activeElement;
+      dlId.textContent = data.id || "";
+      dlTitle.textContent = data.title || "";
+      dlSub.textContent = data.sub || "";
+      dlTags.innerHTML = (data.tags || []).map((tag) => `<span class="chip">${tag}</span>`).join("");
+      dlPwd.textContent = data.password || "";
+      dlCopy.textContent = "复制提取码";
+      if (data.url) dlGo.href = data.url;
+      dlDesc.innerHTML = (data.desc || []).map((p) => `<p>${p}</p>`).join("");
+
+      dlOverlay.classList.add("open");
+      document.body.classList.add("modal-open");
+      dlModal.scrollTop = 0;
+      dlClose.focus();
+    };
+
+    const copyPassword = () => {
+      const text = dlPwd.textContent.trim();
+      const done = (ok) => {
+        dlCopy.textContent = ok ? "已复制 ✓" : "复制失败，请手动选择";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          dlCopy.textContent = "复制提取码";
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          () => done(true),
+          () => done(fallbackCopy(text))
+        );
+        return;
+      }
+      done(fallbackCopy(text));
+    };
+
+    dlClose.addEventListener("click", closeDownload);
+    dlOverlay.addEventListener("click", (event) => {
+      if (event.target === dlOverlay) closeDownload();
+    });
+    dlOverlay.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", closeDownload);
+    });
+    dlCopy.addEventListener("click", copyPassword);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dlOverlay.classList.contains("open")) closeDownload();
+    });
+
+    document.querySelectorAll("[data-download]").forEach((item) => {
+      item.addEventListener("click", (event) => {
+        event.preventDefault();
+        openDownload(item.dataset.download);
+      });
+    });
+  }
 })();

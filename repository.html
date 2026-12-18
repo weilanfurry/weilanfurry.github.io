@@ -76,9 +76,9 @@
             <span class="ecosystem-item-author">作者：天蔚</span>
             <span class="ecosystem-item-note">前往下载</span>
           </a>
-          <a class="ecosystem-item ecosystem-item-link" href="https://1838675209.share.123pan.cn/123pan/7FLYTd-k2O3d" target="_blank" rel="noopener noreferrer" aria-label="RZP2，作者 ZJQb0y，前往下载">
+          <a class="ecosystem-item ecosystem-item-link" href="https://uild.lanzoue.com/ixv3c4k6muxg" target="_blank" rel="noopener noreferrer" data-download="rzp2" aria-label="RZP2 v0.40.0，作者 ZJQb0y，查看提取码并前往下载">
             <span class="ecosystem-item-index">FEATURED / 02</span>
-            <h3>RZP2 <span aria-hidden="true">↗</span></h3>
+            <h3>RZP2 v0.40.0 <span aria-hidden="true">↗</span></h3>
             <span class="ecosystem-item-author">作者：ZJQb0y</span>
             <span class="ecosystem-item-note">前往下载</span>
           </a>
@@ -220,6 +220,51 @@
       </div>
     </div>
   </footer>
+
+  <div class="modal-overlay" id="download-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+      <button class="modal-close" type="button" aria-label="关闭">×</button>
+      <div class="modal-head">
+        <div class="modal-id" id="dl-id">DOWNLOAD // RZP2</div>
+        <h3 class="modal-title" id="dl-title">RZP2 v0.40.0</h3>
+        <div class="modal-sub" id="dl-sub">蓝奏云网盘 · 下载前先复制提取码</div>
+        <div class="modal-tags" id="dl-tags"></div>
+      </div>
+      <div class="pwd-box">
+        <div>
+          <div class="pwd-label">提取码 / PASSWORD</div>
+          <div class="pwd-code" id="dl-pwd">gezn</div>
+        </div>
+        <button class="btn small" type="button" id="dl-copy">复制提取码</button>
+      </div>
+      <div class="modal-actions">
+        <a class="btn small primary arrow" id="dl-go" href="https://uild.lanzoue.com/ixv3c4k6muxg" target="_blank" rel="noopener noreferrer">前往蓝奏云下载</a>
+        <button class="btn small" type="button" data-close-modal>稍后再说</button>
+      </div>
+      <div class="modal-desc">
+        <h4 class="modal-label">说明 / NOTE</h4>
+        <div id="dl-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.TRACTLAB_DOWNLOADS = {
+      "rzp2": {
+        id: "DOWNLOAD // RZP2",
+        title: "RZP2 v0.40.0",
+        sub: "蓝奏云网盘 · 先复制提取码，再前往下载页",
+        tags: ["v0.40.0", "蓝奏云", "提取码 gezn"],
+        password: "gezn",
+        url: "https://uild.lanzoue.com/ixv3c4k6muxg",
+        desc: [
+          "下载前需要提取码：<strong>gezn</strong>。点上面的「复制提取码」，或者直接把它记下来。",
+          "打开下载页后输入提取码即可看到安装包；如果浏览器拦截了新窗口，手动访问 <a href=\"https://uild.lanzoue.com/ixv3c4k6muxg\" target=\"_blank\" rel=\"noopener noreferrer\">uild.lanzoue.com/ixv3c4k6muxg</a>。",
+          "作者 ZJQb0y · 版本 v0.40.0 · 由作者在蓝奏云分发。"
+        ]
+      }
+    };
+  </script>
 
   <script src="assets/js/main.js"></script>
 </body>

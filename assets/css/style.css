@@ -2359,6 +2359,49 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   text-underline-offset: 3px;
 }
 
+/* ---------- 下载提取码弹层 ---------- */
+
+.pwd-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 28px 0;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.pwd-box .pwd-label {
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+
+.pwd-code {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  color: var(--txt);
+  user-select: all;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+}
+
 body.modal-open {
   overflow: hidden;
 }
