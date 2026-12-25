@@ -3,8 +3,10 @@
     {
       "id": "csce",
       "name": "C Sharp Command Editor",
+      "version": "1.0.0",
       "author": "offmn-user",
       "icon": "https://lingtun.com/store/csce/icon.png",
+      "description": "轻量级CLI文本编辑器",
       "download": "https://lingtun.com/store/csce/code/",
       "files": [
         "manifest.json",
@@ -29,7 +31,7 @@
     {
       "id": "displayer",
       "name": "DisPlayer",
-      "author": "offmn-user",
+      "author": "DIS310",
       "icon": "https://lingtun.com/store/displayer/logo.png",
       "description": "一个基于 Flask 的在线音乐软件",
       "download": "https://lingtun.com/store/displayer/code/",
@@ -57,8 +59,9 @@
     {
       "id": "jetagent",
       "name": "JetAgent",
-      "author": "offmn-user",
+      "author": "DIS310",
       "icon": "https://lingtun.com/store/jetagent/logo.png",
+      "description": "AI 对话客户端，支持 API 配置和本地对话历史",
       "download": "https://lingtun.com/store/jetagent/code/",
       "files": [
         "manifest.json",
@@ -71,8 +74,9 @@
     {
       "id": "pulwork",
       "name": "Pul工作台",
-      "author": "offmn-user",
+      "author": "PulTorch",
       "icon": "https://lingtun.com/store/pulwork/logo.png",
+      "description": "多人协作工作台：待办、文档、邮件、网盘",
       "download": "https://lingtun.com/store/pulwork/code/",
       "files": [
         "manifest.json",
@@ -92,8 +96,9 @@
     {
       "id": "sdkdemo",
       "name": "SDK Demo",
-      "author": "offmn-user",
+      "author": "凌腾生态",
       "icon": "https://lingtun.com/store/sdkdemo/logo.png",
+      "description": "演示 SDK v2 的结果文件、原生弹窗和断点协同",
       "download": "https://lingtun.com/store/sdkdemo/code/",
       "files": [
         "manifest.json",
@@ -104,8 +109,10 @@
     {
       "id": "引力小车",
       "name": "引力小车",
-      "author": "offmn-user",
+      "version": "1.0",
+      "author": "林落泽",
       "icon": "https://lingtun.com/store/引力小车/logo.png",
+      "description": "带关卡集编辑器的引力小车物理模拟小游戏",
       "download": "https://lingtun.com/store/引力小车/code/",
       "files": [
         "manifest.json",
@@ -125,8 +132,9 @@
     {
       "id": "智能计算器",
       "name": "智能计算器",
-      "author": "offmn-user",
+      "author": "FocalList233333",
       "icon": "https://lingtun.com/store/智能计算器/logo.png",
+      "description": "原生 Python 智能计算器",
       "download": "https://lingtun.com/store/智能计算器/code/",
       "files": [
         "manifest.json",
@@ -137,8 +145,9 @@
     {
       "id": "氧分图表",
       "name": "氧分图表",
-      "author": "offmn-user",
+      "author": "凌腾生态",
       "icon": "https://lingtun.com/store/氧分图表/logo.png",
+      "description": "支持表格、柱状图、饼状图、频数统计图、折线图和动态播放的图表工具",
       "download": "https://lingtun.com/store/氧分图表/code/",
       "files": [
         "manifest.json",
@@ -157,8 +166,9 @@
     {
       "id": "氧分绘画",
       "name": "氧分绘画",
-      "author": "offmn-user",
+      "author": "凌腾生态",
       "icon": "https://lingtun.com/store/氧分绘画/logo.png",
+      "description": "在线绘画应用（Draw）",
       "download": "https://lingtun.com/store/氧分绘画/code/",
       "files": [
         "manifest.json",
@@ -175,8 +185,9 @@
       "id": "氧分驿站",
       "name": "氧分驿站",
       "version": "1.0.0",
-      "author": "offmn-user",
+      "author": "凌腾生态",
       "icon": "https://lingtun.com/store/氧分驿站/logo.png",
+      "description": "文件上传、下载与提取码分享",
       "download": "https://lingtun.com/store/氧分驿站/code/",
       "files": [
         "manifest.json",
