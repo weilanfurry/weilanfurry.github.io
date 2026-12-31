@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>牵引力工作室 TractLab | 想法、原型与影像</title>
-  <meta name="description" content="牵引力工作室（TractLab）提出想法，做出能跑的原型，并拍成有意思的视频；软件与产品由旗下 TractAGI 负责。Triton AIOS v5.0 正式版已开源上线。">
+  <title>牵引力工作室 TractLab | 探索 AI 硬件，一切皆开放</title>
+  <meta name="description" content="牵引力工作室（TractLab）：探索 AI 硬件，一切皆开放。Triton AIOS v5.1 正式版新增 Cordis 应用层与全局系统软件管理，配套 TritonSDK 应用 SDK v3 / Cordis SDK；以想法、原型与影像为主线，过程全部开源。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="牵引力工作室 TractLab | 想法、原型与影像">
-  <meta property="og:description" content="我们提出想法，把它做成能跑的原型，再拍成有意思的视频，过程全部开源。软件与产品由旗下 TractAGI 负责。">
+  <meta property="og:title" content="牵引力工作室 TractLab | 探索 AI 硬件，一切皆开放">
+  <meta property="og:description" content="我们提出想法，把它做成能跑的原型，再拍成有意思的视频，过程全部开源。探索 AI 硬件，一切皆开放。">
   <meta property="og:url" content="https://weilanfurry.github.io/">
   <meta property="og:image" content="https://weilanfurry.github.io/assets/img/preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,14 +38,14 @@
       </a>
       <nav class="main-nav" id="site-nav" aria-label="主导航">
         <a href="index.html" class="active" aria-current="page">首页</a>
-        <a href="products.html">项目</a>
-        <a href="repository.html">生态</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html">AIOS</a>
         <a href="docs.html">文档</a>
         <a href="contact.html">联系</a>
-        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
       </nav>
       <div class="header-tools">
-        <a class="status-chip" href="#release"><span class="dot" aria-hidden="true"></span>v5.0 正式版已上线</a>
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
         <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -69,14 +69,14 @@
             <span class="h1-en">TractLab</span>
           </h1>
           <p class="hero-sub">
-            我们提出想法，把它做成能跑的原型，再拍成有意思的视频，过程全部开源。软件与产品由旗下的 <strong>TractAGI</strong> 负责；<strong>Triton AIOS</strong> v5.0 正式版已经上线，<strong>何意味AI</strong> 也已在 Hugging Face 上线。
+            探索 AI 硬件，一切皆开放。我们提出想法，把它做成能跑的原型，再拍成有意思的视频，过程全部开源。<strong>Triton AIOS</strong> v5.1 正式版已经上线：Cordis 让应用操作直接开放给原生 AI，系统软件管理统一管理应用、系统与商店；<strong>何意味 AI</strong> 也已在 Hugging Face 发布。
           </p>
           <div class="hero-actions">
-            <a class="btn primary arrow" href="products.html">看看想法与原型</a>
-            <a class="btn" href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI · 软件与产品</a>
+            <a class="btn primary arrow" href="aios.html">看看 Triton AIOS</a>
+            <a class="btn" href="products.html">想法与原型</a>
           </div>
           <p class="hero-meta">
-            <span><strong>05</strong> 在册项目</span>
+            <span><strong>06</strong> 在册项目</span>
             <span><strong>02</strong> 已上线</span>
             <span><strong>2024</strong> 年成立</span>
           </p>
@@ -84,9 +84,12 @@
 
         <figure class="hero-visual">
           <div class="hero-shot">
-            <img src="assets/img/preview.png" alt="Triton AIOS 桌面：一句对话作为系统入口，可直接调用技能生成应用" width="1262" height="608" fetchpriority="high">
+            <img src="assets/img/aios-preview.png"
+                 srcset="assets/img/aios-preview-800.png 800w, assets/img/aios-preview.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 560px"
+                 alt="Triton AIOS 桌面：中央是对话窗口，底部是胶囊任务栏，右上角是控制中心入口" width="1200" height="578" fetchpriority="high">
           </div>
-          <figcaption>Triton AIOS · v5.0</figcaption>
+          <figcaption>Triton AIOS · v5.1 正式版</figcaption>
         </figure>
       </div>
     </section>
@@ -96,30 +99,64 @@
         <div class="release-card">
           <div class="release-copy reveal">
             <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>已上线 · RELEASED</span>
-            <h2 id="release-title">Triton AIOS<br><span class="accent">v5.0 正式版</span> 已上线</h2>
+            <h2 id="release-title">Triton AIOS<br><span class="accent">v5.1 正式版</span> 已上线</h2>
             <p>
-              v5.0 正式版：一个把对话、技能、应用和本地文件放进同一张桌面的 AI 原生工作台。一条对话就是系统入口，AI 能生成可运行的网页应用、改写自己的界面，还能当编码 Agent 把任务真的跑完。代码开放在 GitHub，MIT 许可。
+              v5.1 正式版：一个在浏览器里运行的 AI 原生桌面。本地启动服务，打开 127.0.0.1:8000 就是一张桌面。
+              这一版让应用操作直接开放给 AI：Cordis 应用把 <code>operation</code> 注册成 Agent 工具，桌面 UI 与原生 AI 读写同一份状态；
+              全局系统软件管理统一管理内置、AI、Cordis、兼容应用与商店；兼容终端、设置页也一起重做。代码开放在 GitHub，MIT 许可。
             </p>
             <ul class="release-points">
-              <li><strong>编码 Agent</strong>：装依赖、改多文件、跑起来、看报错再修，全程有真实回执。</li>
-              <li><strong>控制中心</strong>：右上角玻璃面板，计时器 / 秒表 / 计数器 / 清单都是能操作的卡片。</li>
-              <li><strong>六个内置技能</strong>：编码 Agent、AI 写应用、系统界面、控制中心、联网搜索、添加技能。</li>
-              <li><strong>本地优先</strong>：对话、文件与配置都留在本机；Python 3.11+ / FastAPI，双击脚本即可启动。</li>
+              <li><strong>Cordis 应用层</strong>：UI 与 Agent 共享 operation；AI 能生成、激活、调用和卸载 Cordis 应用。</li>
+              <li><strong>系统软件管理</strong>：左侧「应用 / 系统 / 商店」三栏，AI 应用自动注册，Cordis 卸载可恢复。</li>
+              <li><strong>八个内置技能</strong>：编码 Agent、AI 写应用、应用商店、Cordis 应用、系统界面、控制中心、联网搜索、添加技能。</li>
+              <li><strong>本地与沙箱</strong>：数据都在本机，Python 3.11+ / FastAPI，双击脚本即可启动；生成的应用跑在沙箱 iframe 里。</li>
             </ul>
             <div class="hero-actions">
-              <a class="btn primary arrow" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">前往 GitHub 仓库</a>
-              <a class="btn" href="docs/triton.html">阅读设计方案</a>
+              <a class="btn primary arrow" href="aios.html">了解 Triton AIOS</a>
+              <a class="btn" href="docs/tritonsdk.html">TritonSDK 文档</a>
+              <a class="btn" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub 仓库</a>
             </div>
             <dl class="release-meta">
-              <div><dt>版本</dt><dd>v5.0 正式版</dd></div>
-              <div><dt>发布日期</dt><dd>2026-12-18</dd></div>
+              <div><dt>版本</dt><dd>v5.1 正式版</dd></div>
+              <div><dt>发布日期</dt><dd>2026-12-25</dd></div>
               <div><dt>许可</dt><dd>MIT</dd></div>
               <div><dt>运行环境</dt><dd>Python 3.11+</dd></div>
             </dl>
           </div>
           <figure class="release-visual reveal">
-            <img src="assets/img/launchpad.png" alt="Triton AIOS 启动台：音乐、Python 运行时、终端、QomoChat、文件、系统控制与设置" width="1262" height="608" loading="lazy">
-            <figcaption>启动台 · 应用与系统控制</figcaption>
+            <img src="assets/img/aios-manager.png"
+                 srcset="assets/img/aios-manager-800.png 800w, assets/img/aios-manager.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 460px"
+                 alt="Triton AIOS 系统软件管理：左侧应用 / 系统 / 商店，列表包含 Cordis 与 Roxet 应用" width="1200" height="588" loading="lazy">
+            <figcaption>系统软件管理 · 应用 / 系统 / 商店</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" aria-label="Triton AIOS 实机画面">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Screens // 实机画面</div>
+          <h2>浏览器打开，<span class="accent">就是一张桌面</span></h2>
+          <p class="section-desc">启动台、一次真实执行、控制中心——Triton AIOS 的日常都在这一页里。</p>
+        </div>
+        <div class="shot-strip">
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-launchpad.png"
+                 srcset="assets/img/aios-launchpad-800.png 800w, assets/img/aios-launchpad.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="578" loading="lazy"
+                 alt="Triton AIOS 启动台：时间、日期与应用宫格">
+            <figcaption>启动台 · 音乐、Python 运行时、终端、文件与设置</figcaption>
+          </figure>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-conversation.png"
+                 srcset="assets/img/aios-conversation-800.png 800w, assets/img/aios-conversation.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="717" loading="lazy"
+                 alt="Triton AIOS 对话窗口里的一次真实执行：回答附带调用记录">
+            <figcaption>真实执行 · 回答下方带「调用记录 · 6 步」</figcaption>
           </figure>
         </div>
       </div>
@@ -129,7 +166,7 @@
       <div class="container">
         <div class="stats-grid">
           <div class="stat">
-            <div class="stat-num">05</div>
+            <div class="stat-num">06</div>
             <div class="stat-label">在册项目</div>
           </div>
           <div class="stat">
@@ -137,7 +174,7 @@
             <div class="stat-label">已上线</div>
           </div>
           <div class="stat">
-            <div class="stat-num">03</div>
+            <div class="stat-num">04</div>
             <div class="stat-label">推进中</div>
           </div>
           <div class="stat">
@@ -187,26 +224,41 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="brands-title">
+    <section class="section" aria-labelledby="direction-title">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">Two Brands // 品牌分工</div>
-          <h2 id="brands-title">工作室做原型，<span class="accent">TractAGI 做产品</span></h2>
-          <p class="section-desc">同一个团队，两条线：想法、原型与影像留在工作室；软件、产品与长期维护由 TractAGI 承接。</p>
+          <div class="section-label">Direction // 方向</div>
+          <h2 id="direction-title">探索 AI 硬件，<span class="accent">一切皆开放</span></h2>
+          <p class="section-desc">同一个工作室，一条主线：想法、原型与影像。软件与硬件都从开放开始，把过程全部摆出来。</p>
         </div>
-        <div class="brand-grid">
-          <article class="brand-card reveal">
-            <span class="brand-tag">Studio // 工作室</span>
-            <h3>TractLab · 牵引力工作室</h3>
-            <p>提出想法，做出原型，拍成视频，并把过程开源记录下来。你正在看的这个站点，就是工作室的工作台。</p>
-            <a class="brand-link" href="products.html">查看想法与原型</a>
-          </article>
-          <article class="brand-card is-featured reveal">
-            <span class="brand-tag">Products // 软件与产品</span>
-            <h3>TractAGI</h3>
-            <p>把验证过的原型做成真正的软件与产品，负责对外交付、长期维护与持续迭代。</p>
-            <a class="brand-link" href="https://ai.ttlab.si/" target="_blank" rel="noopener">前往 ai.ttlab.si</a>
-          </article>
+        <div class="card-grid">
+          <div class="card reveal">
+            <div class="card-icon">01 / SOFTWARE</div>
+            <h3>Triton AIOS</h3>
+            <p>在浏览器里运行的 AI 原生桌面：对话是入口，技能按对话隔离，编码 Agent 真的动手。</p>
+            <div class="card-meta">
+              <span>软件 / AIOS</span>
+              <a class="card-link" href="aios.html">了解</a>
+            </div>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">02 / HARDWARE</div>
+            <h3>TailRobot 硬件</h3>
+            <p>TailPhoto 智能相机已完成、即将发布；TailGlass 智能眼镜还在准备。探索 AI 硬件的新形态。</p>
+            <div class="card-meta">
+              <span>硬件 / HARDWARE</span>
+              <a class="card-link" href="hardware.html">查看计划</a>
+            </div>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">03 / OPEN</div>
+            <h3>一切皆开放</h3>
+            <p>代码、文档与影像全部公开：能复现、能修改，也欢迎一起把想法做出来。</p>
+            <div class="card-meta">
+              <span>开放 / OPEN</span>
+              <a class="card-link" href="docs.html">阅读文档</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -215,27 +267,27 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">Ideas &amp; Prototypes // 想法与原型</div>
-          <h2>在册的<span class="accent">五个项目</span></h2>
-          <p class="section-desc">Triton AIOS 与何意味AI 已经上线；KiometAgent 已跑通首个 AI 对局实验，UildWork 已经开源，TailGlass 还在很早期。</p>
+          <h2>在册的<span class="accent">六个项目</span></h2>
+          <p class="section-desc">Triton AIOS 与何意味AI 已经上线；KiometAgent 跑通了首场 AI 对局实验，UildWork 已开源，MiniTry 研发中，TailGlass 还在很早期。</p>
         </div>
         <div class="project-grid">
-          <a class="project-card is-released is-wide reveal" href="products.html#triton-aios">
+          <a class="project-card is-released reveal" href="aios.html">
             <div class="project-head">
               <h3>Triton AIOS</h3>
               <span class="pill released"><span class="dot" aria-hidden="true"></span>已发布</span>
             </div>
-            <p>LLM Agent OS：把对话、技能、应用与本地文件放进同一张桌面。</p>
+            <p>LLM Agent OS：在浏览器里运行的 AI 原生桌面，把对话、技能、应用与本地文件放进同一张桌面。</p>
             <div class="project-foot">
               <span class="chips"><span class="chip">Agent OS</span><span class="chip">FastAPI</span></span>
-              <span class="project-ver">v5.0</span>
+              <span class="project-ver">v5.1</span>
             </div>
           </a>
-          <a class="project-card is-released reveal" href="products.html#hiwhy">
+          <a class="project-card is-released reveal" href="hiwhy.html">
             <div class="project-head">
               <h3>何意味AI</h3>
               <span class="pill released"><span class="dot" aria-hidden="true"></span>已上线</span>
             </div>
-            <p>专注古体诗创作的小模型，HiWhy-V2.1 已在 Hugging Face 上线。</p>
+            <p>专注古体诗词创作的小模型，HiWhy-V2.1 已在 Hugging Face 上线。</p>
             <div class="project-foot">
               <span class="chips"><span class="chip">HiWhy</span><span class="chip">Poetry</span></span>
               <span class="project-ver">v2.1</span>
@@ -262,7 +314,17 @@
               <span class="project-ver">v4.0</span>
             </div>
           </a>
-          <a class="project-card reveal" href="products.html#tailglass">
+          <a class="project-card reveal" href="minitry.html">
+            <div class="project-head">
+              <h3>MiniTry</h3>
+              <span class="pill">研发中</span>
+            </div>
+            <p>积木程序工具链：173 块 opcode 字典、编译器、无头 runner，以及接上模型的 agent 循环。</p>
+            <div class="project-foot">
+              <span class="chips"><span class="chip">Blocks</span><span class="chip">Agent</span></span>
+            </div>
+          </a>
+          <a class="project-card reveal" href="hardware.html#tailglass">
             <div class="project-head">
               <h3>TailGlass</h3>
               <span class="pill">筹备中</span>
@@ -312,7 +374,7 @@
             <p>来群里说说，或者先看看生态里别人在做什么。</p>
           </div>
           <div class="hero-actions">
-            <a class="btn primary arrow" href="repository.html">探索生态</a>
+            <a class="btn primary arrow" href="https://lingtun.com" target="_blank" rel="noopener">探索生态</a>
             <a class="btn" href="contact.html">联系我们</a>
           </div>
         </div>
@@ -333,27 +395,28 @@
               <span class="logo-en">TractLab</span>
             </span>
           </a>
-          <p class="footer-about">开源创作工作室 · 提出想法、做出原型、拍成视频。软件与产品由 TractAGI 负责。</p>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
         </div>
         <div class="footer-col">
           <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
-            <li><a href="products.html">项目</a></li>
-            <li><a href="repository.html">生态</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
             <li><a href="docs.html">文档</a></li>
             <li><a href="contact.html">联系</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>项目</h4>
           <ul>
-            <li><a href="products.html#triton-aios">Triton AIOS</a></li>
-            <li><a href="products.html#hiwhy">何意味AI</a></li>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
             <li><a href="products.html#uildwork">UildWork</a></li>
-            <li><a href="products.html#tailglass">TailGlass</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -362,16 +425,15 @@
             <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
-            <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
             <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.5.0 · Triton AIOS v5.0 正式版</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
       </div>
     </div>
   </footer>

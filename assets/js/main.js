@@ -133,6 +133,51 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- 复制文本（群号等） ---------- */
+
+  const legacyCopy = (text) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const text = btn.getAttribute("data-copy") || "";
+      const original = btn.textContent;
+      const done = (ok) => {
+        btn.textContent = ok ? "已复制 ✓" : "复制失败";
+        btn.classList.toggle("is-done", ok);
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("is-done");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          () => done(true),
+          () => done(legacyCopy(text))
+        );
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+
   /* ---------- 邮件表单 ---------- */
 
   document.querySelectorAll("form[data-mailto]").forEach((form) => {

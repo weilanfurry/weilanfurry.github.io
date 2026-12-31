@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>文档中心 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="牵引力工作室文档中心：Triton AIOS 设计方案、AIOS 论文中文翻译、KiometAgent 对局实录，以及 Guessor、KiometAgent、Tranxet 产品文档。">
+  <meta name="description" content="牵引力工作室文档中心：Triton AIOS v5.1 设计方案、TritonSDK 开发者文档（应用 SDK v3、Cordis SDK、技能与 HTTP API）、AIOS 论文中文翻译、KiometAgent 对局实录，以及 Guessor、Tranxet 产品文档。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -32,14 +32,14 @@
       </a>
       <nav class="main-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="products.html">项目</a>
-        <a href="repository.html">生态</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html">AIOS</a>
         <a href="docs.html" class="active" aria-current="page">文档</a>
         <a href="contact.html">联系</a>
-        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
       </nav>
       <div class="header-tools">
-        <a class="status-chip" href="docs/triton.html"><span class="dot" aria-hidden="true"></span>v5.0 正式版已上线</a>
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
         <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -60,7 +60,7 @@
           文档中心
           <span class="en">Documentation Hub</span>
         </h1>
-        <p>文档以文章形式组织：左侧目录、右侧正文。Triton AIOS 的实现文档已随发布公开，KiometAgent 的首次对局实录（含原始数据）也已上线，其余仍为规划稿。</p>
+        <p>文档以文章形式组织：左侧目录、右侧正文。Triton AIOS 的实现文档与 TritonSDK 开发者文档已随发布公开，KiometAgent 的首次对局实录（含原始数据）也已上线，其余仍为规划稿。</p>
       </div>
     </section>
 
@@ -68,7 +68,7 @@
       <div class="container">
         <div class="status-line">
           <span aria-hidden="true">●</span>
-          Triton AIOS v5.0 正式版已上线 · 仓库：
+          Triton AIOS v5.1 正式版已上线 · TritonSDK 文档已收录 · 仓库：
           <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">github.com/weilanfurry/Triton-AIOS</a>
         </div>
 
@@ -85,14 +85,25 @@
               <span class="ac-state live">已发布</span>
             </div>
             <h3>Triton AIOS：LLM Agent OS 复刻版</h3>
-            <div class="ac-sub">LLM AGENT OS / FASTAPI / V5.0 正式版</div>
-            <p>完整设计方案（Beta 2.5）：整体架构、通信协议、原子工具箱与 SDK 设计，对应已上线的 v5.0 正式版。</p>
+            <div class="ac-sub">LLM AGENT OS / FASTAPI / V5.1 正式版</div>
+            <p>完整设计方案（Beta 2.5）：整体架构、通信协议、原子工具箱与 SDK 设计，对应已上线的 v5.1 正式版。</p>
+            <span class="ac-go">阅读文档</span>
+          </a>
+
+          <a class="article-card reveal" href="docs/tritonsdk.html">
+            <div class="ac-head">
+              <span class="ac-num">DOC // 02</span>
+              <span class="ac-state live">开发者</span>
+            </div>
+            <h3>TritonSDK：为 Triton 写技能、写应用、调接口</h3>
+            <div class="ac-sub">TRITON SDK // APP SDK v3 · CORDIS SDK · SKILLS · HTTP API</div>
+            <p>HTML 应用 SDK v3、Cordis 应用 SDK（UI 与 Agent 共享 operation）、8 个内置技能、核心工具、HTTP API、WebSocket 终端、Store 兼容层与安全模型。</p>
             <span class="ac-go">阅读文档</span>
           </a>
 
           <a class="article-card reveal" href="docs/aios.html">
             <div class="ac-head">
-              <span class="ac-num">DOC // 02</span>
+              <span class="ac-num">DOC // 03</span>
               <span class="ac-state">中文翻译</span>
             </div>
             <h3>AIOS：面向 LLM 的智能体操作系统</h3>
@@ -103,7 +114,7 @@
 
           <a class="article-card reveal" href="docs/guessor.html">
             <div class="ac-head">
-              <span class="ac-num">DOC // 03</span>
+              <span class="ac-num">DOC // 04</span>
               <span class="ac-state">Beta 1</span>
             </div>
             <h3>Guessor 项目设计报告（公开精简版）</h3>
@@ -114,7 +125,7 @@
 
           <a class="article-card reveal" href="docs/kiometagent.html">
             <div class="ac-head">
-              <span class="ac-num">DOC // 04</span>
+              <span class="ac-num">DOC // 05</span>
               <span class="ac-state live">已公开</span>
             </div>
             <h3>KiometAgent：AI 策略游戏</h3>
@@ -125,7 +136,7 @@
 
           <a class="article-card reveal" href="docs/kiometagent-run-2026-12-11.html">
             <div class="ac-head">
-              <span class="ac-num">DOC // 05</span>
+              <span class="ac-num">DOC // 06</span>
               <span class="ac-state live">对局实录</span>
             </div>
             <h3>三国博弈实录：三个 DeepSeek 指挥官</h3>
@@ -136,7 +147,7 @@
 
           <a class="article-card reveal" href="docs/tranxet.html">
             <div class="ac-head">
-              <span class="ac-num">DOC // 06</span>
+              <span class="ac-num">DOC // 07</span>
               <span class="ac-state live">已公开</span>
             </div>
             <h3>Tranxet：RoxetOS 兼容层</h3>
@@ -182,27 +193,28 @@
               <span class="logo-en">TractLab</span>
             </span>
           </a>
-          <p class="footer-about">开源创作工作室 · 提出想法、做出原型、拍成视频。软件与产品由 TractAGI 负责。</p>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
         </div>
         <div class="footer-col">
           <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
-            <li><a href="products.html">项目</a></li>
-            <li><a href="repository.html">生态</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
             <li><a href="docs.html">文档</a></li>
             <li><a href="contact.html">联系</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>项目</h4>
           <ul>
-            <li><a href="products.html#triton-aios">Triton AIOS</a></li>
-            <li><a href="products.html#hiwhy">何意味AI</a></li>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
             <li><a href="products.html#uildwork">UildWork</a></li>
-            <li><a href="products.html#tailglass">TailGlass</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -211,16 +223,15 @@
             <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
-            <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
             <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.5.0 · Triton AIOS v5.0 正式版</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
       </div>
     </div>
   </footer>

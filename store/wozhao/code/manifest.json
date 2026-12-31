@@ -1,0 +1,9 @@
+{
+  "name": "我找网",
+  "icon": "logo.png",
+  "platforms": [
+    "win32",
+    "linux",
+    "darwin"
+  ]
+}

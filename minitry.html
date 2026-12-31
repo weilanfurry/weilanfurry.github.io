@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniTry — 文字写成积木，再把它跑起来 | 牵引力工作室 TractLab</title>
+  <meta name="description" content="MiniTry 是牵引力工作室的积木程序工具链：173 块自动生成的 opcode 字典、编译器、无头 runner 与编译运行窗口，外加 8 个工具的 agent 循环。演示 catch-coins 可直接在 TurboWarp Desktop 里运行。">
+  <link rel="icon" type="image/png" href="LOGO_Black.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("pulltogether-theme");
+      if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+        <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+        <span class="logo-text">
+          <span class="logo-cn">牵引力工作室</span>
+          <span class="logo-en">TractLab</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html">AIOS</a>
+        <a href="docs.html">文档</a>
+        <a href="contact.html">联系</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
+      </nav>
+      <div class="header-tools">
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav aria-label="面包屑"><ul class="crumb"><li><a href="index.html">首页</a></li><li><a href="products.html">产品线</a></li><li>MiniTry</li></ul></nav>
+        <span class="eyebrow">MINITRY <span class="eyebrow__en">/ 研发中</span></span>
+        <h1 class="t-hero">把文字写成积木，<br>再把它跑起来。</h1>
+        <p class="lead">
+          MiniTry 是一套面向积木程序的工具链：opcode 字典、编译器、无头 runner，以及一扇编译运行窗口。
+          现在它接上了模型——在同一个工具面上读项目、改积木、跑断言，改坏了还能撤销。
+        </p>
+        <div class="page-hero__actions">
+          <a class="btn primary" href="#demo">看演示 <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.2v9.4M4.2 9.2 8 13l3.8-3.8"/></svg></span></a>
+          <a class="btn" href="products.html">回到产品线 <span class="arrow" aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero__meta">
+          <span><i></i>阶段一 · 6 / 6 完成</span>
+          <span><i></i>阶段二 · 5 / 5 完成</span>
+          <span><i></i>136 项测试全绿</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container">
+      <div class="kv kv--4 reveal">
+        <div><dt>积木字典</dt><dd>173 块 · 自动生成</dd></div>
+        <div><dt>自动化测试</dt><dd>136 项全绿</dd></div>
+        <div><dt>素材库</dt><dd>20 套角色 / 4 背景</dd></div>
+        <div><dt>工具面</dt><dd>8 个工具</dd></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">演示 <span class="eyebrow__en">/ Live</span></span>
+        <h2 class="t-xl">一个真的能玩的游戏。</h2>
+        <p class="lead">
+          catch-coins 只有两个角色，但有音效、有天空草地和金币。左边是 MiniTry 生成的积木，右边是它在 TurboWarp Desktop 里的样子——
+          没有手工拼块，全部来自下面这段文本。
+        </p>
+      </div>
+
+      <figure class="shot reveal" style="margin-top:clamp(26px,3.2vw,40px)">
+        <img src="assets/img/minitry-catch-coins.png"
+             srcset="assets/img/minitry-catch-coins-800.png 800w, assets/img/minitry-catch-coins.png 1600w"
+             sizes="(max-width: 780px) 92vw, 1100px"
+             width="1600" height="745" loading="lazy"
+             alt="catch-coins 在 TurboWarp Desktop 中运行：左侧是编译出的积木脚本，右侧舞台上小人与金币在天空草地间运动">
+        <figcaption>
+          <span>catch-coins · TurboWarp Desktop 实机截图</span>
+          <span>2 个角色 · 素材库 20 套 / 4 背景 / 4 音效</span>
+        </figcaption>
+      </figure>
+
+      <div class="showcase" style="margin-top:clamp(28px,3.4vw,46px)">
+        <div class="reveal">
+          <div class="panel">
+            <div class="panel__bar">
+              <span class="panel__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel__title">games/catch-coins.mini — 金币角色</span>
+            </div>
+            <div class="panel__body">
+<pre class="code"><code><span class="k">sprite</span> <span class="v">金币</span> uses <span class="s">"金币-黄"</span>:
+  <span class="f">event_whenflagclicked</span>
+    <span class="f">motion_goto</span> <span class="s">"_random_"</span>
+    <span class="f">motion_sety</span> <span class="n">170</span>
+    <span class="f">control_forever</span>
+      <span class="f">motion_changeyby</span> <span class="n">-6</span>
+      <span class="f">control_if</span> (<span class="f">sensing_touchingobject</span> <span class="s">"玩家"</span>)
+        <span class="f">sound_play</span> <span class="s">"金币"</span>
+        <span class="f">data_changevariableby</span> <span class="v">$分数</span> <span class="n">1</span>
+        <span class="f">motion_goto</span> <span class="s">"_random_"</span>
+        <span class="f">motion_sety</span> <span class="n">170</span>
+      <span class="f">control_if</span> (<span class="f">operator_lt</span> (<span class="f">motion_yposition</span>) <span class="n">-170</span>)
+        <span class="f">motion_goto</span> <span class="s">"_random_"</span>
+        <span class="f">motion_sety</span> <span class="n">170</span></code></pre>
+            </div>
+            <div class="report">
+              <div class="report__row"><span>编译</span><b>2 角色 · L1–L6 通过</b></div>
+              <div class="report__row"><span>无头运行</span><b>300 帧 · 断言 2 / 2</b></div>
+              <div class="report__row"><span>渲染</span><span class="report__ok">编辑器里直接跑 ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase__copy reveal">
+          <ul class="feature-list">
+            <li><span class="tick">✓</span><span><b>opcode 是唯一真名。</b>字典从 <span class="mono">scratch-blocks</span> 与 VM 的 primitives 自动对账生成，173 块，手写列表不准再出现偏差（<span class="mono">catalog:check</span> 是一道门禁）。</span></li>
+            <li><span class="tick">✓</span><span><b>素材按名字引用。</b><span class="mono">uses "金币-黄"</span> 直接取素材库：20 套角色（45 造型）、4 背景、4 音效，全部程序化生成，不依赖外部下载。</span></li>
+            <li><span class="tick">✓</span><span><b>断言判定，而不是看着像。</b>按帧判定变量、线程、总帧数与异常；带 <span class="mono">forever</span> 的游戏超预算只标 <span class="mono">truncated</span>，不再整盘判失败。</span></li>
+            <li><span class="tick">✓</span><span><b>多角色是语法的一部分。</b><span class="mono">sprite 名字：</span> / <span class="mono">stage：</span> 各自独立的积木表与排版游标，角色按序号换颜色。</span></li>
+          </ul>
+          <div class="note-box">
+            <b>同一套 ops，两种落地：</b>既能应用到编辑器，也能落到 <span class="mono">project.json</span> 走无头验证。
+            两边语义一致，是"改对了没有"能被断言的前提。
+          </div>
+          <a class="btn primary" href="#agent">看 AI 面板怎么工作 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agent">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">AI 面板 <span class="eyebrow__en">/ Agent Loop</span></span>
+        <h2 class="t-xl">模型在同一个工具面上干活。</h2>
+        <p class="lead">
+          MiniTry 窗口里多了一个 AI 面板：模型每一步只能调一个工具，改动以事务落地，
+          跑完验证才算完成。步骤流会实时显示在面板里。
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(26px,3.2vw,40px)">
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7"/><path d="M4 12h11"/><path d="M4 17h5"/><path d="M17.5 15.5l2 2 3-3.4"/></svg></span>
+            <span class="research-card__no">01 / TOOLS</span>
+          </div>
+          <h3>8 个工具</h3>
+          <p><span class="mono">get_project</span> / <span class="mono">get_sprite_scripts</span> / <span class="mono">execute_operations</span> /
+            <span class="mono">validate_project</span> / <span class="mono">run_project</span> / <span class="mono">list_assets</span> /
+            <span class="mono">undo</span> / <span class="mono">screenshot_stage</span>。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>
+            <span class="research-card__no">02 / OPS</span>
+          </div>
+          <h3>模型不能直接写 JSON</h3>
+          <p>唯一的变更入口是 5 种 op：<span class="mono">add_script</span> / <span class="mono">insert_blocks</span> /
+            <span class="mono">delete_block</span> / <span class="mono">modify_input</span> / <span class="mono">explain</span>。
+            原子、失败不落地、可按事务撤销。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4 9.5-9.5"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="research-card__no">03 / VERIFY</span>
+          </div>
+          <h3>三层验证</h3>
+          <p>结构（L4/L5 校验器，与 opcode 无关）、行为（断言 + 输入回放 + 固定种子）、
+            视觉（舞台截图回传给模型）。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+            <span class="research-card__no">04 / LIMIT</span>
+          </div>
+          <h3>一步一个动作</h3>
+          <p>不做并行工具调用，硬步数上限 12 步防死循环烧钱；工具报错原文回灌，失败也是观察。</p>
+        </article>
+      </div>
+
+      <div class="showcase" style="margin-top:clamp(28px,3.4vw,46px);align-items:start">
+        <div class="reveal">
+          <div class="panel">
+            <div class="panel__bar">
+              <span class="panel__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="panel__title">agent — 离线跑（假模型，不需要 Key）</span>
+            </div>
+            <div class="panel__body">
+<pre class="code"><code><span class="c">$ node minitry/src/cli/index.cjs agent \</span>
+<span class="c">    "给玩家加一个按空格跳起来的动作" \</span>
+<span class="c">    --project games/catch-coins.sb3 --fake -o out.sb3</span>
+
+<span class="f">[1]</span> get_project         <span class="k">-&gt;</span> ✔ 已读取项目结构
+<span class="f">[2]</span> get_sprite_scripts  <span class="k">-&gt;</span> ✔ 玩家 有 1 段脚本
+<span class="f">[3]</span> execute_operations  <span class="k">-&gt;</span> ✔ 已应用 1 条操作
+<span class="f">[4]</span> validate_project    <span class="k">-&gt;</span> ✔ 结构 OK
+<span class="f">[5]</span> run_project         <span class="k">-&gt;</span> ✔ 运行完成：30 帧，1/1 断言通过
+<span class="f">[6]</span> 完成</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase__copy reveal">
+          <h3 class="t-lg">接真模型：7 步改对一个参数</h3>
+          <p class="body">
+            换成 <span class="mono">deepseek-flash</span> 后，让它把金币下落速度从 6 改成 10：
+            第 7 步完成，跑 300 帧，2 / 2 断言通过。
+          </p>
+          <div class="note-box">
+            <b>踩过的坑：</b>前两次都失败在同一件事上——提示词没写清 op 的字段名与断言的 kind，
+            模型就自己发明。工具契约必须逐字写进提示词，字段名、可选取值、示例，一个都不能省。
+          </div>
+          <p class="body-sm">
+            配置只需要环境变量：<span class="mono">PCODE_API_KEY</span>（可选 <span class="mono">PCODE_BASE_URL</span> /
+            <span class="mono">PCODE_MODEL</span>），默认走 DeepSeek 兼容接口。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">链路 <span class="eyebrow__en">/ Pipeline</span></span>
+        <h2 class="t-xl">文本进，报告出。</h2>
+        <p class="lead">
+          解析、校验、编译、载入、运行、断言，每一步的产物都是纯数据，可以存成 golden，也可以拿来比对。
+        </p>
+      </div>
+
+      <div class="pipeline flow reveal" style="margin-top:clamp(26px,3.2vw,40px)">
+        <div class="pipeline__node"><b>文本 .mini</b><span>opcode DSL</span></div>
+        <span class="pipeline__arrow" aria-hidden="true">→</span>
+        <div class="pipeline__node"><b>project.json</b><span>编译产物</span></div>
+        <span class="pipeline__arrow" aria-hidden="true">→</span>
+        <div class="pipeline__node"><b>运行报告</b><span>断言 / 轨迹 / 截图</span></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px">
+        <article class="card reveal" style="padding:22px 24px">
+          <span class="research-card__no">01 / READ</span>
+          <h3 class="t-md" style="margin:8px 0 6px">读得懂</h3>
+          <p class="body-sm">块树能打印回文本，带 <span class="mono">ids: true</span> 时每行带 id，模型的改动可以 diff、可以审阅。</p>
+        </article>
+        <article class="card reveal" style="padding:22px 24px">
+          <span class="research-card__no">02 / PATCH</span>
+          <h3 class="t-md" style="margin:8px 0 6px">改得动</h3>
+          <p class="body-sm">改动只走 ops，指向已有积木的 tid；整篇重写退为兜底路径，不再作为入口。</p>
+        </article>
+        <article class="card reveal" style="padding:22px 24px">
+          <span class="research-card__no">03 / PROVE</span>
+          <h3 class="t-md" style="margin:8px 0 6px">验得了</h3>
+          <p class="body-sm">输入回放 + 固定种子 + 断言：能写"第 60 帧分数必须 ≥ 3"，而不是"看起来对"。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sunken" id="diagnostics">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">诊断 <span class="eyebrow__en">/ Diagnostics</span></span>
+        <h2 class="t-xl">六层校验，17 个诊断码。</h2>
+        <p class="lead">
+          每条诊断都带层号、严重级别、行号与独立的 hint 字段。<b>message</b> 只讲哪里错了，
+          <b>hint</b> 单独成字段——它是修复循环的直接输入。
+        </p>
+      </div>
+
+      <div class="reveal" style="margin-top:clamp(24px,3vw,36px);overflow-x:auto">
+        <table class="doc-table">
+          <thead>
+            <tr><th>层</th><th>检查</th><th>抓什么</th><th>何时跑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>L1</td><td>语法</td><td>词法 / 语法错误，带行列号</td><td>编译前</td></tr>
+            <tr><td>L2</td><td>目录</td><td>opcode 是否存在、参数个数与类型是否符合字典</td><td>解析后</td></tr>
+            <tr><td>L3</td><td>槽位</td><td>输入名是否属于该 opcode、必填项是否齐全、菜单槽位能否合成</td><td>lowering 前</td></tr>
+            <tr><td>L4</td><td>符号</td><td>变量 / 列表 / 广播 / 角色是否存在且作用域合法；同名遮蔽告警</td><td>lowering 后</td></tr>
+            <tr><td>L5</td><td>结构</td><td>帽子块居首、C 块必须有子栈、<b>[3, null, ...]</b> 非法形态、next / parent 双向一致、无孤儿块</td><td>lowering 后</td></tr>
+            <tr><td>L6</td><td>往返</td><td>反编译结果与输入 IR 是否等价；load → save → load 语义是否相等</td><td>提交前</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box reveal" style="margin-top:18px">
+        <b>L4 / L5 与 opcode 无关。</b>它能检查任何来源的 sb3——手写的、别的工具生成的、模型产出的，
+        因为它只查结构不变量与符号一致性。这是"不限来源的验收"的基础。
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">语法 <span class="eyebrow__en">/ Two Layers</span></span>
+        <h2 class="t-xl">opcode 是唯一真名。</h2>
+        <p class="lead">
+          模型读的、校验的、编译的都是 opcode 本身；别名只是给人手写时的一点糖，
+          名单已冻结，不再扩张。两层编译到同一份积木树。
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(24px,3vw,36px)">
+        <div class="panel reveal">
+          <div class="panel__bar"><span class="panel__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="panel__title">opcode DSL — 模型与校验器看到的形式</span></div>
+          <div class="panel__body">
+<pre class="code"><code><span class="f">data_setvariableto</span> <span class="v">$速度</span> <span class="n">3</span>
+<span class="f">control_forever</span>
+  <span class="f">motion_movesteps</span> (<span class="f">data_variable</span> <span class="v">$速度</span>)
+  <span class="f">control_if</span> (<span class="f">sensing_touchingobject</span> <span class="s">"edge"</span>)
+    <span class="f">data_setvariableto</span> <span class="v">$速度</span> (<span class="f">operator_multiply</span> (<span class="f">data_variable</span> <span class="v">$速度</span>) <span class="n">-1</span>)</code></pre>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel__bar"><span class="panel__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="panel__title">别名糖 — 给人手写（同一份积木树）</span></div>
+          <div class="panel__body">
+<pre class="code"><code><span class="k">on</span> <span class="f">flag</span>:
+  <span class="k">set</span> <span class="v">速度</span> = <span class="n">3</span>
+  <span class="k">forever</span>:
+    <span class="k">move</span> (<span class="v">速度</span>)
+    <span class="k">if</span> &lt;<span class="k">touching</span> <span class="s">"edge"</span>&gt;:
+      <span class="k">set</span> <span class="v">速度</span> = ((<span class="v">速度</span>) * <span class="n">-1</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="reveal">
+          <span class="eyebrow">已支持 <span class="eyebrow__en">/ Supported</span></span>
+          <h2 class="t-lg" style="margin-top:14px">按字典覆盖，不靠手写清单</h2>
+          <ul class="feature-list" style="margin-top:18px">
+            <li><span class="tick">✓</span><span><b>173 块</b> 由 scratch-blocks 与 VM primitives 自动对账生成，带类型校验与菜单槽位</span></li>
+            <li><span class="tick">✓</span><span><b>多角色</b> <span class="mono">sprite</span> / <span class="mono">stage</span> 语法，每角色独立积木表与排版</span></li>
+            <li><span class="tick">✓</span><span><b>素材库</b> 20 套角色（45 造型）/ 4 背景 / 4 音效，程序化生成</span></li>
+            <li><span class="tick">✓</span><span><b>无头运行</b> 输入回放、断言、截帧、碰撞近似</span></li>
+            <li><span class="tick">✓</span><span><b>事务式修改</b> 5 种 op、tid 定位、按事务撤销</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">尚未支持 <span class="eyebrow__en">/ Not Yet</span></span>
+          <h2 class="t-lg" style="margin-top:14px">明确留到后面</h2>
+          <ul class="feature-list" style="margin-top:18px">
+            <li><span class="tick">·</span><span><b>pen 扩展</b> 第一版只做 pen + text，pen 还没接</span></li>
+            <li><span class="tick">·</span><span><b>扩展生态</b> 按需接入，不追全量；反编译遇到扩展块会明确报错</span></li>
+            <li><span class="tick">·</span><span><b>自定义块</b> procedures / define 仍未支持</span></li>
+            <li><span class="tick">·</span><span><b>monitors 与注释编辑</b> 原样保留，不新增不修改</span></li>
+          </ul>
+          <div class="note-box" style="margin-top:18px">
+            <b>不做新的私有方言。</b>opcode 加一点糖就够——上一次的教训是：只有本项目才懂的语法，
+            模型每一行都是猜。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">里程碑 <span class="eyebrow__en">/ Milestones</span></span>
+        <h2 class="t-xl">两段路，都已经走完。</h2>
+        <p class="lead">
+          每个里程碑的验收都是 <span class="mono">node test/run.cjs</span> 或一条 CLI 命令，必须是确定性的。
+          看起来对，不算通过。
+        </p>
+      </div>
+
+      <h3 class="t-md reveal" style="margin-top:clamp(26px,3vw,38px)">阶段一 · 编译链路（6 / 6）</h3>
+      <div class="steps reveal" style="max-width:820px">
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.0 垂直薄片 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>文本 → 编译 → 保存 sb3 → 载入 VM 运行 → 打印变量，一条最小链先跑通。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.1 项目模型 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>14 个真实 sb3 往返零差异、保存确定性、错误处理；补丁作用在副本上，事务性提交。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.2 语法与编译器 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>反编译器、语义往返、L1–L6 结构化诊断，60+ 别名覆盖常见积木。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.3 无头 runner <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>帧 / 墙钟熔断、变量与列表采样、断言求值；同一项目两次运行报告完全一致。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.4 CLI + 编译运行窗口 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>命令齐备，另有 Ctrl+Shift+M 打开的编译运行窗口：左边文字、右边诊断与运行结果。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>S1.5 多角色 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p><span class="mono">sprite</span> / <span class="mono">stage</span> 语法，每角色独立积木表与排版游标；<span class="mono">games/dodge.sb3</span> 双角色跑通。</p></div>
+        </div>
+      </div>
+
+      <h3 class="t-md reveal" style="margin-top:clamp(30px,3.6vw,46px)">阶段二 · 素材工具链（5 / 5）</h3>
+      <div class="steps reveal" style="max-width:820px">
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>字典自动生成 + opcode DSL <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>173 块自动生成，<span class="mono">catalog:check</span> 做门禁；DSL 解析 / 编译打通，带键盘输入与断言端到端跑通。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>ops 模型 + tid + 事务 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>5 种 op 可应用；原子性（失败不落地）、按事务撤销；<span class="mono">modify_input</span> 改完后行为确实改变。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>无头适配器 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p><span class="mono">context</span> / <span class="mono">ops</span> / <span class="mono">run --inputs</span> 串成闭环：真实项目上验证「基线 x=80 → 一条 op → x=120」。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>素材库 + 声音 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>20 套角色（45 造型）/ 4 背景 / 4 音效，全部程序化生成；catch-coins 在编辑器里渲染出天空、草地、小人与金币。</p></div>
+        </div>
+        <div class="steps__item">
+          <span class="steps__num" aria-hidden="true"></span>
+          <div><h4>工具面 + agent 循环 <span class="tag tag--brand" style="margin-left:8px">完成</span></h4><p>8 个工具 + 循环 + 真模型 + MiniTry 窗口里的 AI 面板。实测：改金币下落速度 6→10，7 步完成，300 帧 2/2 断言通过。</p></div>
+        </div>
+      </div>
+
+      <div class="note-box reveal" style="margin-top:24px;max-width:820px">
+        <b>下一步：</b>pen 扩展、以及把 AI 审阅界面做完整（文本 / 诊断 / 截图 / diff 三栏）。
+        方向文档已更新为 v2 设计，第一阶段的编译器与校验器全部保留。
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="next-links reveal">
+        <a class="next-link" href="hiwhy.html">
+          <span><small>下一条产品线</small><strong>何意味 AI</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="next-link" href="aios.html">
+          <span><small>下一条产品线</small><strong>Triton AIOS</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+            <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+            <span class="logo-text">
+              <span class="logo-cn">牵引力工作室</span>
+              <span class="logo-en">TractLab</span>
+            </span>
+          </a>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
+        </div>
+        <div class="footer-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
+            <li><a href="docs.html">文档</a></li>
+            <li><a href="contact.html">联系</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <ul>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
+            <li><a href="products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="products.html#uildwork">UildWork</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>通道</h4>
+          <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
+            <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
+            <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

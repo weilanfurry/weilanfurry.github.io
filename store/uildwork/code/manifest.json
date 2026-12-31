@@ -1,0 +1,14 @@
+{
+  "name": "UildWork",
+  "icon": "logo.png",
+  "platforms": [
+    "win32",
+    "linux",
+    "darwin"
+  ],
+  "terminal": {
+    "input": "terminal",
+    "echoInput": false,
+    "controls": []
+  }
+}

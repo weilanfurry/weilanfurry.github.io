@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TritonSDK 开发者文档 | 文档</title>
+  <meta name="description" content="TritonSDK 是 Triton AIOS 的开发者层：应用 SDK v3（AIOS.storage 等）、Cordis 应用 SDK（UI 与 Agent 共享 operation）、8 个内置技能、核心工具、HTTP API、WebSocket 终端、Store 兼容层与安全模型。">
+  <link rel="icon" type="image/png" href="../LOGO_Black.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("pulltogether-theme");
+      if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="../LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+        <img class="logo-img on-light" src="../LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+        <span class="logo-text">
+          <span class="logo-cn">牵引力工作室</span>
+          <span class="logo-en">TractLab</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../hardware.html">硬件</a>
+        <a href="../aios.html">AIOS</a>
+        <a href="../docs.html" class="active" aria-current="page">文档</a>
+        <a href="../contact.html">联系</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
+      </nav>
+      <div class="header-tools">
+        <a class="status-chip" href="../aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">TractLab / DOCS / ARTICLE <span class="cur">// TritonSDK</span></div>
+        <h1>
+          TritonSDK 开发者文档
+          <span class="en">APP SDK v3 · CORDIS SDK · SKILLS · CORE TOOLS · HTTP API</span>
+        </h1>
+        <p>TritonSDK 是 Triton AIOS 的开发者层：模型能做什么由技能决定，沙箱 HTML 应用能做什么由应用 SDK v3 决定，需要把 UI 操作共享给 Agent 的应用则使用 Cordis SDK。两条应用路线信任层级不同，最终都落在同一组 HTTP / WebSocket 接口上。文档都在仓库 docs/ 里。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <nav class="docs-nav">
+          <div class="docs-nav-title">DOC TREE</div>
+          <ul>
+            <li><a href="../docs.html">← 文档中心</a></li>
+            <li><a href="triton.html">Triton AIOS</a></li>
+            <li><a href="tritonsdk.html" class="active">TritonSDK</a></li>
+            <li><a href="aios.html">AIOS 中文翻译</a></li>
+            <li><a href="kiometagent.html">KiometAgent</a></li>
+            <li><a href="kiometagent-run-2026-12-11.html">KiometAgent 对局实录</a></li>
+            <li><a href="guessor.html">Guessor</a></li>
+            <li><a href="tranxet.html">Tranxet</a></li>
+          </ul>
+          <div class="docs-nav-title" style="border-top: 1px solid var(--line);">本文目录</div>
+          <ul class="toc">
+            <li><a href="#app-sdk">一、应用 SDK v3</a></li>
+            <li><a href="#cordis-sdk">二、Cordis 应用 SDK</a></li>
+            <li><a href="#skills">三、技能系统</a></li>
+            <li><a href="#tools">四、核心工具</a></li>
+            <li><a href="#api">五、HTTP / WebSocket API</a></li>
+            <li><a href="#sse">六、SSE 事件</a></li>
+            <li><a href="#security">七、安全模型</a></li>
+            <li><a href="#tree">八、目录结构</a></li>
+            <li><a href="#quickstart">九、快速开始</a></li>
+          </ul>
+        </nav>
+
+        <div class="doc-panel">
+          <div class="status-line"><span aria-hidden="true">●</span>配套 Triton AIOS v5.1 正式版 · 应用 SDK v3 · Cordis SDK v1 · Python 3.11+ · FastAPI · HTTP + SSE + WebSocket ｜<a href="../aios.html">产品页</a> · <a href="triton.html">设计文档</a> · <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub 仓库</a></div>
+
+          <section id="app-sdk">
+            <h2>一、应用 SDK（v3）</h2>
+            <p>没有构建步骤、没有依赖安装：生成一个文件夹，AIOS 就能把它当系统应用显示出来。应用就是 HTML，窗口用 iframe 承载。v3 在 v2 的 <code>AIOS.storage</code> 上补了队列化读-改-写和失败语义，并暴露能力列表。</p>
+
+            <div class="code-block">
+              <div class="code-head"><span>TXT</span><span>apps/&lt;app_id&gt;/</span></div>
+              <pre><code data-lang="text">apps/&lt;app_id&gt;/
+  manifest.json      # 必需，应用自述
+  index.html         # 必需（manifest.entry 指向它）
+  app.js  style.css  # 可选，相对路径引用</code></pre>
+            </div>
+
+            <p><code>&lt;app_id&gt;</code> 只能用 小写字母 / 数字 / 下划线，建议 <code>ai_</code> 前缀，例如 <code>ai_pomodoro</code>。</p>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>manifest 字段</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>name</td><td>显示名，比如「番茄钟」</td></tr>
+                  <tr><td>icon</td><td>lucide 图标名：<code>timer</code> / <code>calculator</code> / <code>sticky-note</code> / <code>gamepad-2</code> / <code>chart-line</code> …</td></tr>
+                  <tr><td>kind</td><td>必须是 <code>"html"</code>，AIOS 才知道用网页窗口承载它</td></tr>
+                  <tr><td>description</td><td>一句话说明应用做什么</td></tr>
+                  <tr><td>entry</td><td>入口文件，通常是 <code>index.html</code></td></tr>
+                  <tr><td>version / author</td><td>版本号与作者（可省略）</td></tr>
+                  <tr><td>window</td><td>建议窗口尺寸 <code>{"width": 420, "height": 380}</code>，默认 680×520</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>运行环境：不透明源沙箱</h3>
+            <p>应用跑在 <strong>不透明源（opaque origin）</strong> 的沙箱 iframe 里，和桌面不是同一个源：</p>
+            <ul>
+              <li><strong>×</strong> 不能直接 <code>fetch('/api/...')</code>——会被当成跨源请求，任何接口都拿不到</li>
+              <li><strong>×</strong> 不能访问父页面（<code>window.parent.document</code> 会抛错），也改不了桌面</li>
+              <li><strong>×</strong> 没有 <code>localStorage</code> / <code>sessionStorage</code> / <code>IndexedDB</code></li>
+              <li><strong>✓</strong> 要持久化就用宿主桥 <code>AIOS.storage</code>，数据落在 <code>apps_data/&lt;app_id&gt;/kv.json</code></li>
+            </ul>
+
+            <div class="code-block">
+              <div class="code-head"><span>HTML</span><span>index.html — 接入 SDK 并读写数据</span></div>
+              <pre><code data-lang="text">&lt;!-- 放在自己的脚本之前 --&gt;
+&lt;script src="/static/app-sdk.js"&gt;&lt;/script&gt;
+
+const state = await AIOS.storage.get();      // {} 或上次存的对象
+state.rounds = (state.rounds || 0) + 1;
+await AIOS.storage.set(state);               // 整对象覆盖写，上限 512KB</code></pre>
+            </div>
+
+            <h3>完整 SDK 接口（v3，兼容 v2）</h3>
+            <p>全部返回 Promise。宿主不可用时安全降级（<code>get()</code> 返回 <code>{}</code>、<code>set()</code> 标记 <code>local: true</code> 而不抛错）；需要确保保存时用 <code>setStrict()</code>。</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>接口</th><th>作用</th><th>返回</th></tr></thead>
+                <tbody>
+                  <tr><td>AIOS.storage.get()</td><td>读自己的数据</td><td><code>{}</code> 或上次存的对象</td></tr>
+                  <tr><td>AIOS.storage.set(obj)</td><td>整对象覆盖写</td><td><code>{saved: 字节数}</code>；失败时返回 <code>{saved:0, local:true, warning}</code></td></tr>
+                  <tr><td>AIOS.storage.setStrict(obj)</td><td>整对象覆盖写，失败就 reject</td><td><code>{saved: 字节数}</code></td></tr>
+                  <tr><td>AIOS.storage.update(fn)</td><td>队列化的读-改-写，减少并发覆盖</td><td>同 set</td></tr>
+                  <tr><td>AIOS.storage.clear()</td><td>清空</td><td>同 set</td></tr>
+                  <tr><td>AIOS.app.info()</td><td>我是谁 / 当前主题 / SDK 版本</td><td><code>{id, name, theme, sdkVersion, capabilities}</code></td></tr>
+                  <tr><td>AIOS.capabilities()</td><td>当前 SDK 支持的能力列表</td><td><code>string[]</code></td></tr>
+                  <tr><td>AIOS.ui.toast(text)</td><td>让桌面弹一条提示</td><td><code>{ok}</code></td></tr>
+                  <tr><td>AIOS.window.close()</td><td>关掉自己这个窗口</td><td><code>{ok}</code></td></tr>
+                  <tr><td>AIOS.cc.addCard(card)</td><td>在右上角控制中心加一张卡片，归在 <code>app:&lt;id&gt;</code> 分组</td><td><code>{ok}</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head"><span>JS</span><span>AIOS.cc.addCard — 在控制中心加一张卡片</span></div>
+              <pre><code data-lang="text">await AIOS.cc.addCard({
+  title: '今日完成',      // 必填，≤32 字
+  value: '3',            // 主数值，≤24 字
+  unit: '个',
+  subtitle: '连续 3 天',
+  icon: 'check-circle',  // lucide 图标名
+  accent: 'green'       // blue | green | orange | pink | purple | gray | teal
+});</code></pre>
+            </div>
+
+            <h3>硬性规则（违反会导致应用不可用）</h3>
+            <ol>
+              <li>只写 HTML / CSS / 原生 JS，不要引入构建工具、npm、React 打包产物、TypeScript。</li>
+              <li>不要依赖外部 CDN / 网络请求；需要图标就内联 SVG 或 Unicode。</li>
+              <li>不要用 <code>window.top</code> / <code>parent.location</code> / <code>alert</code> 阻塞式弹窗。</li>
+              <li>所有异步操作都要 <code>try/catch</code>，失败时显示可读错误，不要白屏。</li>
+              <li>单文件优先；要拆就用相对路径 <code>./app.js</code>。</li>
+              <li>不要用 <code>localStorage</code> / <code>sessionStorage</code> / <code>IndexedDB</code>，持久化走 <code>AIOS.storage</code>。</li>
+              <li>不要 <code>fetch('/api/...')</code>；宿主能力以 <code>AIOS.capabilities()</code> 为准。</li>
+              <li>用户字符串一律用 <code>textContent</code> / <code>createTextNode</code> 渲染，不要拼 <code>innerHTML</code>。</li>
+            </ol>
+
+            <div class="doc-quote">
+              <strong>样式约定：</strong>窗口是 iframe，AIOS 的主题变量不会自动继承，自己写一份即可，并跟随
+              <code>prefers-color-scheme</code> 切换深浅色。布局要求 <code>html,body{height:100%}</code>，
+              内容自适应，不要出现整页滚动条除非确实需要。
+            </div>
+
+            <h3>交付前自检清单</h3>
+            <ul>
+              <li><code>manifest.json</code> 是合法 JSON，<code>kind="html"</code>，<code>entry</code> 指向真实存在的文件</li>
+              <li>在 680×520 和 380×300 两种尺寸下都不溢出、不白屏</li>
+              <li>需要持久化的数据走 <code>AIOS.storage</code>，刷新后仍在</li>
+              <li>没有 <code>fetch('/api/...')</code>、没有外部网络依赖、没有控制台报错</li>
+            </ul>
+          </section>
+
+          <section id="cordis-sdk">
+            <h2>二、Cordis 应用 SDK（v1）</h2>
+            <p>Cordis 应用把一个可操作的服务同时提供给桌面 UI 和原生 AI：UI 通过 <code>Cordis.call(action, args)</code> 调用，Agent 通过自动生成的 <code>cordis_&lt;app&gt;_&lt;action&gt;</code> 工具调用，二者最终进入同一个 Python <code>operation</code>，读写同一份 <code>ctx.state</code>。</p>
+            <div class="doc-quote">
+              <strong>信任边界：</strong>Cordis 的 <code>host.py</code> 是本机 Python 插件，不是 AI 沙箱；UI 仍运行在不透明源 iframe 里，只通过 Cordis SDK 调用 operation。AI 生成 / 加载原生 host 代码前需要用户确认。
+            </div>
+
+            <h3>应用目录</h3>
+            <div class="code-block">
+              <div class="code-head"><span>TXT</span><span>cordis_apps/&lt;app_id&gt;/</span></div>
+              <pre><code data-lang="text">manifest.json
+host.py
+index.html</code></pre>
+            </div>
+
+            <h3>manifest.json</h3>
+            <div class="code-block">
+              <div class="code-head"><span>JSON</span><span>声明 host / UI / 窗口</span></div>
+              <pre><code data-lang="json">{
+  "name": "聚焦计时",
+  "description": "一句话说明",
+  "icon": "timer",
+  "version": "1.0.0",
+  "author": "AI (Cordis)",
+  "cordis": {
+    "api": 1,
+    "host": "host.py",
+    "ui": "index.html",
+    "window": { "width": 430, "height": 520 }
+  }
+}</code></pre>
+            </div>
+
+            <h3>host.py</h3>
+            <p><code>host.py</code> 必须导出 <code>apply(ctx, config)</code>。注册的资源归这个 Context 所有，应用卸载或 reload 时自动清理。</p>
+            <div class="code-block">
+              <div class="code-head"><span>PYTHON</span><span>host.py — 同一个 operation 给 UI 和 Agent 用</span></div>
+              <pre><code data-lang="python">def apply(ctx, config):
+    ctx.state.setdefault("count", 0)
+
+    @ctx.operation("status", title="查看状态", description="返回当前计数")
+    def status(args):
+        return {"ok": True, "count": ctx.state["count"]}
+
+    @ctx.operation(
+        "increment",
+        title="加一",
+        description="把计数加一",
+        schema={
+            "type": "object",
+            "properties": {"by": {"type": "integer", "minimum": 1, "maximum": 10}},
+            "required": [],
+            "additionalProperties": False,
+        },
+    )
+    def increment(args):
+        ctx.state["count"] = int(ctx.state.get("count") or 0) + int(args.get("by") or 1)
+        return {"ok": True, "count": ctx.state["count"]}</code></pre>
+            </div>
+            <ul>
+              <li>operation 名称只能使用字母、数字、下划线，且不能以数字开头。</li>
+              <li>handler 必须是同步函数，返回 JSON 可序列化结果；<code>schema</code> 用 OpenAI 工具参数风格。</li>
+              <li>默认 <code>agent=True</code>、<code>ui=True</code>；只对一侧开放时显式设 <code>agent=False</code> 或 <code>ui=False</code>。</li>
+              <li>每次成功调用后 <code>ctx.state</code> 自动保存到 <code>data/cordis/apps/&lt;app_id&gt;/state.json</code>；失败时回滚。</li>
+              <li><code>ctx.effect(fn)</code> 注册清理函数；<code>ctx.provide / ctx.inject</code> 做应用之间轻量服务共享。</li>
+            </ul>
+
+            <h3>UI</h3>
+            <p>UI 运行在不透明源 iframe 中，不直接访问宿主；只通过 <code>Cordis.call / inspect / ui</code> 调宿主桥。</p>
+            <div class="code-block">
+              <div class="code-head"><span>HTML</span><span>index.html — 通过 Cordis SDK 调 operation</span></div>
+              <pre><code data-lang="text">&lt;script src="/static/cordis-sdk.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const state = await Cordis.call("status", {});
+  document.getElementById("n").textContent = state.count;
+
+  document.getElementById("add").onclick = async () =&gt; {
+    const next = await Cordis.call("increment", { by: 1 });
+    document.getElementById("n").textContent = next.count;
+  };
+&lt;/script&gt;</code></pre>
+            </div>
+            <div class="doc-quote">
+              <strong>卸载与恢复：</strong>Cordis 应用在系统软件管理里有独立卸载入口，应用目录连同 <code>data/cordis/apps/&lt;id&gt;/state.json</code> 会移到 <code>data/cordis/uninstalled/&lt;id&gt;/</code>，可一键恢复。Agent 侧对应 <code>cordis_uninstall(id, confirm=true)</code> 与 <code>cordis_restore(id)</code>。
+            </div>
+          </section>
+
+          <section id="skills">
+            <h2>三、技能系统</h2>
+            <p>一个技能 = 一段独立的提示词 + 一组独立的工具 + 独立的执行逻辑。选中某个技能后，这一轮对话只带它的规则；新增技能不需要改动主控代码。v5.1 内置 8 个：编码 Agent、AI 写应用、应用商店、Cordis 应用、系统界面、控制中心、联网搜索、添加技能。</p>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>Skill 字段</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>id</td><td>唯一 id，前端传的就是它</td></tr>
+                  <tr><td>name / icon / description</td><td>显示名（中文）、lucide 图标名、弹窗里的一行说明</td></tr>
+                  <tr><td>prompt</td><td>注入主控 system prompt 的技能提示词</td></tr>
+                  <tr><td>triggers</td><td>关键词列表（不选技能时的自动触发）</td></tr>
+                  <tr><td>tools</td><td>该技能额外的 OpenAI 工具 schema</td></tr>
+                  <tr><td>executors</td><td>工具名 → 执行函数（args → json 字符串）</td></tr>
+                  <tr><td>core_scope</td><td>all | base | none —— 允许看到的核心工具范围</td></tr>
+                  <tr><td>shows_workspace</td><td>激活时是否展开右侧 workspace 面板</td></tr>
+                  <tr><td>hint</td><td>选中后输入框的 placeholder</td></tr>
+                  <tr><td>source</td><td>builtin | custom</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head"><span>PYTHON</span><span>skills/my_skill.py — 注册一个新技能</span></div>
+              <pre><code data-lang="python">from .base import Skill, register
+
+def run(args):
+    return json.dumps({"ok": True, "echo": args.get("text")})
+
+register(Skill(
+    id="my_skill", name="我的技能", icon="puzzle",
+    description="一句话说明",
+    prompt="你是……（注入主控的行为约束）",
+    triggers=["我的技能关键词"],
+    tools=[{"type": "function", "function": {"name": "my_tool", ...}}],
+    executors={"my_tool": run},
+    core_scope="base",
+))</code></pre>
+            </div>
+
+            <p>再到 <code>skills/__init__.py</code> 里 <code>from . import my_skill</code>，前端弹窗会自动多出一项，主控 / 前端都不用改。</p>
+
+            <h3>通过 API 添加技能</h3>
+            <div class="code-block">
+              <div class="code-head"><span>SHELL</span><span>上传提示词文件</span></div>
+              <pre><code data-lang="text">curl -X POST http://127.0.0.1:8000/api/skills/upload \
+  -H "Content-Type: application/json" \
+  -d '{"filename": "poem.txt", "content": "你是古典诗人……"}'</code></pre>
+            </div>
+            <ul>
+              <li><strong>txt</strong>：全文即提示词，文件名即技能名（也支持 <code>.md</code> / <code>.prompt</code>）</li>
+              <li><strong>json</strong>：<code>{name, description, prompt, keywords, icon, tools}</code>，缺省字段自动补</li>
+              <li>上限 60000 字符；落盘到 <code>skills/custom/&lt;id&gt;.json</code> 并热注册，立刻出现在 Skill 面板里</li>
+              <li>自定义技能可在 <code>tools</code> 里复用内置工具，例如 <code>["web_search", "python_run"]</code></li>
+            </ul>
+
+            <div class="doc-quote">
+              <strong>工具边界：</strong>每个技能能看到的工具由 <code>core_scope</code> 决定（<code>all</code> / <code>base</code> / <code>none</code>）。
+              执行端还会再校验一次：只执行本轮工具表 + 技能执行器里的名字，模型自己编出来的工具会被拒绝。
+              <code>shell_run</code> / <code>pkg_install</code> / <code>terminal_ctl</code>
+              故意不在 <code>base</code> 白名单里——自定义技能想用，必须显式声明 <code>tool_refs</code>。
+            </div>
+          </section>
+
+          <section id="tools">
+            <h2>四、核心工具</h2>
+            <p>核心工具常驻主控；技能按 <code>core_scope</code> 取用。每个工具返回 JSON，失败也是观察。</p>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>工具</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>file_list</td><td>列出工作区文件（含子目录），<code>path</code> 为空表示根目录</td></tr>
+                  <tr><td>file_read</td><td>读取工作区中的一个文件</td></tr>
+                  <tr><td>file_write</td><td>在工作区创建或覆盖一个文件</td></tr>
+                  <tr><td>python_env</td><td>查看 Python 运行时：解释器版本、可执行文件路径、已安装第三方库</td></tr>
+                  <tr><td>python_run</td><td>运行工作区里的 <code>.py</code> 文件，返回真实 stdout / stderr 与退出码，默认超时 60s</td></tr>
+                  <tr><td>shell_run</td><td>真实执行命令（PowerShell / sh），返回 stdout / stderr / 退出码；破坏性命令直接拒绝</td></tr>
+                  <tr><td>pkg_install</td><td>真实装依赖（pip / npm），包名走白名单正则，不接受带参数的命令串</td></tr>
+                  <tr><td>terminal_ctl</td><td>驱动桌面上那个真实的长驻终端会话（start / send / read / stop）</td></tr>
+                  <tr><td>open_window</td><td>打开应用窗口；下发 action id，前端执行后必须回报执</td></tr>
+                  <tr><td>close_window</td><td>关闭窗口，同样需要回执</td></tr>
+                  <tr><td>window_state</td><td>核实桌面上真实开着的窗口与终端会话</td></tr>
+                  <tr><td>task_plan</td><td>把任务清单写进控制中心的「当前任务」卡片，进度可见</td></tr>
+                  <tr><td>ui_list</td><td>列出可用的界面指令</td></tr>
+                  <tr><td>ui_apply</td><td>运行时改元素样式（刷新后失效；持久改动用「系统界面」技能）</td></tr>
+                  <tr><td>music_list</td><td>列出音乐库中的音频文件</td></tr>
+                  <tr><td>music_play</td><td>播放音乐库中的一首歌</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>技能附带的工具</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>技能</th><th>工具</th></tr></thead>
+                <tbody>
+                  <tr><td>编码 Agent</td><td><code>file_patch</code> · <code>file_search</code>（配合 core 的 file_* / python_* / shell_* / pkg_install / terminal_ctl / task_plan）</td></tr>
+                  <tr><td>AI 写应用</td><td><code>app_sdk</code> · <code>app_create</code> · <code>app_write</code> · <code>app_read</code> · <code>app_check</code> · <code>app_update</code> · <code>app_delete</code> · <code>app_list</code></td></tr>
+                  <tr><td>应用商店</td><td><code>store_catalog</code> · <code>store_installed</code> · <code>store_install</code> · <code>store_uninstall</code></td></tr>
+                  <tr><td>Cordis 应用</td><td><code>cordis_sdk</code> · <code>cordis_list</code> · <code>cordis_inspect</code> · <code>cordis_call</code> · <code>cordis_create</code> · <code>cordis_update</code> · <code>cordis_activate</code> · <code>cordis_delete</code> · <code>cordis_uninstall</code> · <code>cordis_restore</code> · <code>cordis_uninstalled</code></td></tr>
+                  <tr><td>控制中心</td><td><code>cc_list</code> · <code>cc_card</code> · <code>cc_widget</code> · <code>cc_plugin</code> · <code>cc_delete</code> · <code>cc_clear_plan</code></td></tr>
+                  <tr><td>系统界面</td><td><code>html_read</code> · <code>html_patch</code> · <code>html_write</code> · <code>html_backups</code> · <code>html_restore</code> · <code>ui_reload</code></td></tr>
+                  <tr><td>联网搜索</td><td><code>web_search</code> · <code>web_fetch</code></td></tr>
+                  <tr><td>添加技能</td><td><code>skill_list</code> · <code>skill_create</code> · <code>skill_update</code> · <code>skill_delete</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="api">
+            <h2>五、HTTP / WebSocket API</h2>
+            <p>服务起来后，<code>http://127.0.0.1:8000/docs</code> 有自动生成的 OpenAPI 页面；下面按模块列出路由，完整参数以 <code>/docs</code> 与源码为准。</p>
+
+            <h3>对话</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>chat</span></div>
+              <pre><code data-lang="text">POST /api/chat            # 非流式
+POST /api/chat/stream     # SSE 流式
+# body: {message, session_id, attachments, skill}</code></pre>
+            </div>
+
+            <h3>技能</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>skills</span></div>
+              <pre><code data-lang="text">GET    /api/skills                # 内置 + 自定义技能列表
+POST   /api/skills/upload         # {filename, content} | {filename, data(base64)}
+DELETE /api/skills/&lt;skill_id&gt;    # 只能删自定义技能</code></pre>
+            </div>
+
+            <h3>应用</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>apps</span></div>
+              <pre><code data-lang="text">GET    /api/apps                       # Triton / AI HTML / 系统应用
+GET    /api/apps/&lt;app_id&gt;/asset/&lt;rel:path&gt;
+DELETE /api/apps/&lt;app_id&gt;                # 只允许删除 AI HTML 应用</code></pre>
+            </div>
+
+            <h3>Cordis 应用</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>cordis</span></div>
+              <pre><code data-lang="text">GET  /api/cordis/apps
+GET  /api/cordis/apps/&lt;id&gt;             # 应用详情 / operation 列表
+GET  /api/cordis/apps/&lt;id&gt;/describe
+POST /api/cordis/apps/&lt;id&gt;/activate
+POST /api/cordis/apps/&lt;id&gt;/reload
+POST /api/cordis/apps/&lt;id&gt;/open         # 打开窗口
+POST /api/cordis/apps/&lt;id&gt;/call         # {action, args}
+GET  /api/cordis/apps/&lt;id&gt;/asset/&lt;path&gt;
+GET  /api/cordis/uninstalled
+POST /api/cordis/apps/&lt;id&gt;/uninstall    # 移到卸载区，可恢复
+POST /api/cordis/uninstalled/&lt;id&gt;/restore
+DELETE /api/cordis/apps/&lt;id&gt;            # 只允许永久删除 AI 生成应用</code></pre>
+            </div>
+
+            <h3>Roxet 兼容 / 商店 / 终端</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP / WS</span><span>roxet compat + store</span></div>
+              <pre><code data-lang="text">GET  /api/compat/apps                  # H5 / Flask / Python 终端
+GET  /api/compat/apps/&lt;uid&gt;
+GET  /api/compat/apps/&lt;uid&gt;/icon
+POST /api/compat/apps/&lt;uid&gt;/open        # 返回内容源 / 服务信息
+POST /api/compat/apps/&lt;uid&gt;/release
+POST /api/compat/apps/&lt;uid&gt;/stop
+GET  /api/compat/store/catalog          # 默认 ttlab.si/store/apps.json
+GET  /api/compat/store/installed
+POST /api/compat/store/install          # {id}
+POST /api/compat/store/uninstall        # {id}
+WS   /ws/compat/terminal/&lt;uid&gt;?token=...   # 可编辑兼容终端
+WS   /ws/sdk/v2/collab/&lt;app_id&gt;?token=...</code></pre>
+            </div>
+
+            <h3>控制中心</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>control center</span></div>
+              <pre><code data-lang="text">GET    /api/cc/state
+POST   /api/cc/cards               # 写入卡片（声明式字段，不执行 HTML/JS）
+DELETE /api/cc/cards/&lt;card_id&gt;
+PUT    /api/cc/plugins/&lt;plugin_id&gt;
+DELETE /api/cc/plugins/&lt;plugin_id&gt;
+PUT    /api/cc/plan                 # 「当前任务」卡片
+DELETE /api/cc/plan</code></pre>
+            </div>
+
+            <h3>桌面回执</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>ui receipts</span></div>
+              <pre><code data-lang="text">GET  /api/ui/snapshot
+POST /api/ui/snapshot
+POST /api/ui/applied
+POST /api/ui/ack                # 前端执行窗口动作后回报真实结果</code></pre>
+            </div>
+
+            <h3>Python 运行时</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>python runtime</span></div>
+              <pre><code data-lang="text">GET  /api/python/info   /files   /file   /sessions   /sessions/poll
+PUT  /api/python/file
+POST /api/python/new   /rename   /delete   /stop   /eval
+POST /api/python/run   /run/stream   /shell   /install
+POST /api/python/sessions/start   /sessions/input   /sessions/stop   /sessions/stop_all</code></pre>
+            </div>
+
+            <h3>工作区 / 对话 / 配置</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>workspace / conversations / config</span></div>
+              <pre><code data-lang="text">GET  /api/workspace/list   /read   /raw
+POST /api/workspace/upload   /delete   /rename   /mkdir   /run
+PUT  /api/workspace/write
+GET/PUT /api/conversations
+GET/PUT /api/config/llm      # Key 不回传明文，只给 has_api_key
+POST    /api/config/llm/test # 测试上游连接
+GET     /api/health           # {status, service, name, version, edition}</code></pre>
+            </div>
+
+            <h3>OpenAI 兼容</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>OpenAI-compatible</span></div>
+              <pre><code data-lang="text">GET   /v1/models
+POST  /v1/chat/completions</code></pre>
+            </div>
+
+            <h3>音乐 / QomoChat</h3>
+            <div class="code-block">
+              <div class="code-head"><span>HTTP</span><span>music / QomoChat</span></div>
+              <pre><code data-lang="text">GET  /api/music/list   /file   /recent
+POST /api/music/recent
+GET  /api/qomochat/status   /friends   /search
+POST /api/qomochat/server   /login   /logout   /friends
+GET  /api/qomochat/conversation/&lt;uid&gt;/messages   /download   /admin/users
+POST /api/qomochat/conversation/&lt;uid&gt;/messages   /conversation/&lt;uid&gt;/clear</code></pre>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head"><span>SHELL</span><span>curl — 健康检查</span></div>
+              <pre><code data-lang="text">curl http://127.0.0.1:8000/api/health</code></pre>
+            </div>
+          </section>
+
+          <section id="sse">
+            <h2>六、SSE 事件</h2>
+            <p>一次对话里，服务端通过 SSE 推送这些事件；前端据此刷新界面、重载页面或播放音乐。</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>事件</th><th>前端动作</th></tr></thead>
+                <tbody>
+                  <tr><td>delta</td><td>气泡文字增量</td></tr>
+                  <tr><td>tool</td><td>工具调用步骤与真实回执</td></tr>
+                  <tr><td>app_changed</td><td>重新拉 <code>/api/apps</code>、<code>/api/cordis/apps</code>、<code>/api/compat/apps</code> 与卸载区，刷新任务栏 / 启动台 / 系统软件管理</td></tr>
+                  <tr><td>ui_reload</td><td>提示后 <code>location.reload()</code></td></tr>
+                  <tr><td>skill_changed</td><td>重新拉 <code>/api/skills</code>，技能面板立刻出现新技能</td></tr>
+                  <tr><td>skill_auto</td><td>提示「已自动启用技能：xxx」</td></tr>
+                  <tr><td>open_window / play / ui_command</td><td>保持原有行为</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="security">
+            <h2>七、安全模型</h2>
+            <ul>
+              <li><strong>HTML 改动：</strong>写前备份到 <code>static/.ui-backups/</code> + 结构校验，校验不过直接拒绝并回滚；<code>html_restore</code> 可随时还原。</li>
+              <li><strong>应用生成：</strong>只允许写 <code>apps/&lt;id&gt;/</code>（id 白名单字符），不会碰到系统文件。</li>
+              <li><strong>生成应用的隔离：</strong>iframe 用不透明源（sandbox 不带 <code>allow-same-origin</code>），应用只能通过 postMessage 桥读写自己的 <code>apps_data/&lt;app_id&gt;/kv.json</code>。</li>
+              <li><strong>窗口动作必须回执：</strong><code>open_window</code> / <code>close_window</code> 下发 id，前端必须 <code>POST /api/ui/ack</code>；后端把回执作为 system 消息喂回模型。</li>
+              <li><strong>命令执行的边界：</strong><code>shell_run</code> / <code>pkg_install</code> 真实执行，但 <code>format</code> / <code>shutdown</code> / <code>rm -rf /</code> 等破坏性模式被拒绝；包名走白名单正则。</li>
+              <li><strong>声明式卡片：</strong>卡片只能是字段（标题 / 数值 / 列表 / 进度 / 动作），前端不执行任何来自数据的 HTML / JS；<code>open_url</code> 只放行 http(s)。</li>
+              <li><strong>交互卡片（widget）：</strong>带 HTML/CSS/JS 的卡片放进 <code>sandbox="allow-scripts"</code> 的 iframe（不透明源）；宿主桥只放行 <code>AIOS.ui.toast</code> 与自己的 kv。</li>
+              <li><strong>工具越权：</strong><code>core_scope</code> 之外的名字，执行端直接拒绝；工具表是广告，白名单才是真边界。</li>
+              <li><strong>Cordis 双层边界：</strong>UI 仍在沙箱 iframe，<code>host.py</code> 是本机 Python 插件；AI 生成 / 加载原生 host 代码前必须由用户确认，卸载是移动而非静默删除。</li>
+              <li><strong>Cordis operation：</strong>动态工具名来自 manifest 里的 <code>agent=True</code> operation；<code>ctx.effect</code> 负责清理，状态写入 <code>data/cordis/apps/&lt;id&gt;/state.json</code>，失败自动回滚。</li>
+              <li><strong>Store：</strong>目录与下载地址走允许的 HTTPS 源，限制总大小 / 文件数 / 单文件大小；拒绝路径穿越和符号链接，只允许卸载由商店安装的应用。</li>
+              <li><strong>兼容应用：</strong>H5 运行在独立 compat 源，Flask 运行在自己的 localhost 端口，Python 终端是原生终端窗口；它们是本机程序，不等同于 AI HTML 应用的沙箱。</li>
+            </ul>
+          </section>
+
+          <section id="tree">
+            <h2>八、目录结构</h2>
+            <div class="code-block">
+              <div class="code-head"><span>TXT</span><span>TritonAIOS/</span></div>
+              <pre><code data-lang="text">TritonAIOS/
+├─ desktop_app.py        FastAPI 入口（挂载所有路由 / 退出时收子进程）
+├─ agents.py             主控：对话、技能调度、工具执行、SSE、窗口回执、动态 Cordis 工具
+├─ app_registry.py       应用注册表（Triton / AI HTML / 系统应用）
+├─ controlcenter_api.py  控制中心：卡片 / 插件 / 任务计划
+├─ cordis/               Cordis 运行时 + API（operation / 状态 / 卸载恢复）
+├─ cordis_apps/          内置 Cordis 应用（focus_timer / sdk_demo）
+├─ roxet_compat/         RoxetOS 兼容层（H5 / Flask / Python 终端 / Store）
+├─ skills/               技能注册表 + 8 个内置技能 + 自定义技能
+├─ static/               桌面前端（index.html / app.js / app-sdk.js / cordis-sdk.js / settings-pro.css）
+├─ apps/                 应用目录（music / python / qomochat / app_manager / 工作区）
+├─ docs/                 设计文档、SDK、截图
+├─ tests/                回归测试（python -m unittest discover -s tests）
+├─ data/                 对话持久化 + 控制中心卡片 + compat / cordis 状态（发行包为空）
+├─ ros_apps/             商店安装的兼容应用（发行包为空）
+├─ config.json           公开默认配置
+├─ config.local.json     本机私密配置（不入包）
+├─ widget_templates.py   控制中心可交互卡片模板
+└─ run_preview.bat       Windows 一键启动</code></pre>
+            </div>
+            <p>数据都保存在本地：对话在 <code>data/conversations.json</code>，Agent 文件在工作区 <code>apps/system_agent/workspace/</code>，兼容应用在 <code>ros_apps/</code>，Cordis 状态在 <code>data/cordis/apps/&lt;id&gt;/state.json</code>，上传的附件在 <code>workspace/uploads/</code>。</p>
+          </section>
+
+          <section id="quickstart">
+            <h2>九、快速开始</h2>
+            <ol>
+              <li><strong>获取源码</strong>：从 GitHub 克隆 Triton AIOS，按 README 安装依赖（Python 3.11+）。</li>
+              <li><strong>启动服务</strong>：<code>uvicorn desktop_app:app --host 127.0.0.1 --port 8000</code>，或双击 <code>run_preview.bat</code>。</li>
+              <li><strong>浏览器打开</strong>：<code>http://127.0.0.1:8000</code>；开发者打开 <code>/docs</code> 看自动生成的 API 文档。</li>
+            </ol>
+            <div class="code-block">
+              <div class="code-head"><span>TERMINAL</span><span>quick start</span></div>
+              <pre><code data-lang="text">python -m venv .venv
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # macOS / Linux
+pip install -r requirements.txt
+uvicorn desktop_app:app --host 127.0.0.1 --port 8000
+# 然后打开 http://127.0.0.1:8000/docs</code></pre>
+            </div>
+            <div class="doc-quote">
+              <strong>相关链接：</strong>
+              <a href="../aios.html">Triton AIOS 产品页</a> ·
+              <a href="triton.html">Triton AIOS 设计文档</a> ·
+              <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub 仓库</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <h2>准备好为 Triton 写点什么？</h2>
+            <p>获取 Triton AIOS，打开 /docs，用应用 SDK 和技能系统扩展你的桌面。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary arrow" href="../aios.html">了解 Triton AIOS</a>
+            <a class="btn" href="../docs.html">返回文档中心</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="../index.html">
+            <img class="logo-img on-dark" src="../LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+            <img class="logo-img on-light" src="../LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+            <span class="logo-text">
+              <span class="logo-cn">牵引力工作室</span>
+              <span class="logo-en">TractLab</span>
+            </span>
+          </a>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
+        </div>
+        <div class="footer-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="../index.html">首页</a></li>
+            <li><a href="../hardware.html">硬件</a></li>
+            <li><a href="../aios.html">AIOS</a></li>
+            <li><a href="../docs.html">文档</a></li>
+            <li><a href="../contact.html">联系</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <ul>
+            <li><a href="../aios.html">Triton AIOS</a></li>
+            <li><a href="../hiwhy.html">何意味AI</a></li>
+            <li><a href="../products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="../products.html#uildwork">UildWork</a></li>
+            <li><a href="../hardware.html">TailRobot 硬件</a></li>
+            <li><a href="../minitry.html">MiniTry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>通道</h4>
+          <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
+            <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="../contact.html">QQ群 · 1125828493 / 996390776</a></li>
+            <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

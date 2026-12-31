@@ -199,6 +199,48 @@
         "public/index.html",
         "public/styles.css"
       ]
+    },
+    {
+      "id": "uildwork",
+      "name": "UildWork",
+      "version": "0.1.0",
+      "author": "UildStudio",
+      "icon": "https://lingtun.com/store/uildwork/logo.png",
+      "description": "UildWork 智能秒表套件：时钟、秒表、倒计时、闹钟、番茄钟和统计工具（Python 版）",
+      "download": "https://lingtun.com/store/uildwork/code/",
+      "files": [
+        "logo.png",
+        "main.py",
+        "manifest.json",
+        "pyproject.toml",
+        "uildwork/__init__.py",
+        "uildwork/__main__.py",
+        "uildwork/alarm.py",
+        "uildwork/app.py",
+        "uildwork/audio.py",
+        "uildwork/clock.py",
+        "uildwork/console.py",
+        "uildwork/countdown.py",
+        "uildwork/pomodoro.py",
+        "uildwork/stats.py",
+        "uildwork/stopwatch.py"
+      ]
+    },
+    {
+      "id": "wozhao",
+      "name": "我找网",
+      "author": "我找网",
+      "icon": "https://lingtun.com/store/wozhao/logo.png",
+      "description": "我找网（wozhao.com）一站式网址导航，常用站点、工具和生活服务入口",
+      "download": "https://lingtun.com/store/wozhao/code/",
+      "files": [
+        "app.js",
+        "index.html",
+        "links.js",
+        "logo.png",
+        "manifest.json",
+        "styles.css"
+      ]
     }
   ]
 }

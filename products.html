@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>想法与原型 | 牵引力工作室 TractLab</title>
-  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（v5.0 正式版）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork 与 TailGlass。软件与产品由 TractAGI 负责。">
+  <meta name="description" content="牵引力工作室在册的想法与原型：已上线的 Triton AIOS（v5.1 正式版）与何意味AI（HiWhy-V2.1），以及 KiometAgent、UildWork、MiniTry 与 TailGlass。探索 AI 硬件，一切皆开放。">
   <link rel="icon" type="image/png" href="LOGO_Black.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -32,14 +32,14 @@
       </a>
       <nav class="main-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="products.html" class="active" aria-current="page">项目</a>
-        <a href="repository.html">生态</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html">AIOS</a>
         <a href="docs.html">文档</a>
         <a href="contact.html">联系</a>
-        <a href="https://ai.ttlab.si/" class="nav-ai" target="_blank" rel="noopener">TractAGI</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
       </nav>
       <div class="header-tools">
-        <a class="status-chip" href="#triton-aios"><span class="dot" aria-hidden="true"></span>v5.0 正式版已上线</a>
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
         <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -60,7 +60,7 @@
           想法与原型
           <span class="en">Ideas &amp; Prototypes</span>
         </h1>
-        <p>工作室在册的五个项目：Triton AIOS 与何意味AI 已经上线，其余三个在推进。软件与产品的对外形态由 TractAGI 负责。</p>
+        <p>工作室在册的六个项目：Triton AIOS 与何意味AI 已经上线，其余四个在推进。探索 AI 硬件，一切皆开放。</p>
       </div>
     </section>
 
@@ -68,12 +68,12 @@
       <div class="container">
         <div class="status-line">
           <span aria-hidden="true">●</span>
-          <span>已上线：Triton AIOS v5.0 正式版（<a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub</a>）· 何意味AI HiWhy-V2.1（<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">Hugging Face</a>）</span>
+          <span>已上线：Triton AIOS v5.1 正式版（<a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">GitHub</a>）· 何意味AI HiWhy-V2.1（<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">Hugging Face</a>）</span>
         </div>
 
         <div class="section-head">
           <div class="section-label">Registry // 想法登记</div>
-          <h2>五个想法，<span class="accent">两个已经上线</span></h2>
+          <h2>六个想法，<span class="accent">两个已经上线</span></h2>
           <p class="section-desc">点击任意卡片查看方向、进度与公开资料。每个想法都从原型开始，验证过的那一个才继续往前做。</p>
         </div>
 
@@ -84,7 +84,7 @@
               <h3>Triton AIOS</h3>
               <span class="pill released"><span class="dot" aria-hidden="true"></span>已发布</span>
             </div>
-            <p>LLM Agent OS：把对话、技能、应用与本地文件放进同一张桌面。v5.0 正式版已开源上线，产品化由 TractAGI 承接。</p>
+            <p>LLM Agent OS：在浏览器里运行的 AI 原生桌面，把对话、技能、应用与本地文件放进同一张桌面。v5.1 正式版已开源上线。</p>
             <div class="project-foot">
               <span class="chips">
                 <span class="chip">Agent OS</span>
@@ -131,6 +131,18 @@
             </div>
           </article>
 
+          <article class="project-card reveal" id="minitry" data-project="minitry" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 MiniTry 项目详情">
+            <div class="project-head">
+              <h3>MiniTry</h3>
+              <span class="pill">研发中</span>
+            </div>
+            <p>积木程序工具链：173 块 opcode 字典、编译器、无头 runner，以及接上模型的 agent 循环。</p>
+            <div class="project-foot">
+              <span class="chips"><span class="chip">Blocks</span><span class="chip">Agent</span></span>
+              <span class="project-cta">查看详情</span>
+            </div>
+          </article>
+
           <article class="project-card reveal" id="tailglass" data-project="tailglass" role="button" tabindex="0" aria-haspopup="dialog" aria-label="查看 TailGlass 项目详情">
             <div class="project-head">
               <h3>TailGlass</h3>
@@ -157,10 +169,10 @@
         <div class="cta-card reveal">
           <div>
             <h2>想先逛逛生态？</h2>
-            <p>精选开发者与官方项目都在生态页汇集。</p>
+            <p>精选开发者与生态项目都在 lingtun.com 汇集。</p>
           </div>
           <div class="hero-actions">
-            <a class="btn primary arrow" href="repository.html">探索生态</a>
+            <a class="btn primary arrow" href="https://lingtun.com" target="_blank" rel="noopener">探索生态</a>
             <a class="btn" href="docs.html">阅读文档</a>
           </div>
         </div>
@@ -181,27 +193,28 @@
               <span class="logo-en">TractLab</span>
             </span>
           </a>
-          <p class="footer-about">开源创作工作室 · 提出想法、做出原型、拍成视频。软件与产品由 TractAGI 负责。</p>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
         </div>
         <div class="footer-col">
           <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
-            <li><a href="products.html">项目</a></li>
-            <li><a href="repository.html">生态</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
             <li><a href="docs.html">文档</a></li>
             <li><a href="contact.html">联系</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>项目</h4>
           <ul>
-            <li><a href="products.html#triton-aios">Triton AIOS</a></li>
-            <li><a href="products.html#hiwhy">何意味AI</a></li>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
             <li><a href="products.html#kiometagent">KiometAgent</a></li>
             <li><a href="products.html#uildwork">UildWork</a></li>
-            <li><a href="products.html#tailglass">TailGlass</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -210,16 +223,15 @@
             <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
             <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
-            <li><a href="https://qm.qq.com/q/hI5Wi8M3Qs" target="_blank" rel="noopener">QQ 群</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
             <li><a href="mailto:uild913@outlook.com">Email</a></li>
-            <li><a href="https://ai.ttlab.si/" target="_blank" rel="noopener">TractAGI 官网</a></li>
             <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
-        <span class="ver">v1.5.0 · Triton AIOS v5.0 正式版</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
       </div>
     </div>
   </footer>
@@ -256,28 +268,28 @@
       "triton-aios": {
         id: "ID // D-TA",
         title: "Triton AIOS",
-        sub: "LLM AGENT OS // AI 原生桌面 · v5.0 正式版",
-        tags: ["Agent OS", "FastAPI", "VeliUI", "MIT", "v5.0 正式版"],
+        sub: "LLM AGENT OS // AI 原生桌面 · v5.1 正式版",
+        tags: ["Agent OS", "Cordis", "FastAPI", "VeliUI", "MIT", "v5.1 正式版"],
         specs: [
           ["形态", "AI 原生桌面（本地运行）"],
           ["技术栈", "Python 3.11+ · FastAPI"],
-          ["版本", "v5.0 正式版"],
-          ["发布日期", "2026-12-18"],
+          ["版本", "v5.1 正式版"],
+          ["发布日期", "2026-12-25"],
           ["许可", "MIT"],
           ["状态", "已上线"]
         ],
         links: {
           repo: "https://github.com/weilanfurry/Triton-AIOS",
           download: null,
-          site: null,
+          site: "aios.html",
           docs: "docs/triton.html"
         },
         desc: [
           "Triton AIOS 是一个可本地运行的 AI 原生桌面：一条对话就是系统入口，可以自然聊天，也可以让它调用技能完成具体任务；技能按对话隔离，AI 能直接写出可运行的网页应用，也能改写自己的界面。",
-          "v5.0 正式版已于 2026-12-18 更新并在 GitHub 以 MIT 许可开源：新增编码 Agent（装依赖、改多文件、跑起来、看报错再修，全程有真实回执）、右上角控制中心（计时器 / 秒表 / 计数器 / 清单等可交互卡片，支持 AI 卡片与插件）；内置技能扩充到六个——编码 Agent、AI 写应用、系统界面、控制中心、联网搜索、添加技能。",
+          "v5.1 正式版已于 2026-12-25 更新并在 GitHub 以 MIT 许可开源：新增 Cordis 应用层（UI 与 Agent 共享 operation，AI 能生成、激活、调用和卸载 Cordis 应用）、全局系统软件管理（应用 / 系统 / 商店三栏，AI 应用自动注册，Cordis 卸载可恢复）、可编辑兼容终端（整行输入、粘贴、历史与快捷命令按钮）和重做动效的设置页；内置技能扩充到八个——编码 Agent、AI 写应用、应用商店、Cordis 应用、系统界面、控制中心、联网搜索、添加技能。",
           "运行环境为 Python 3.11+，双击 run_preview.bat 即可启动，对话、文件与配置都保存在本机；发行包不包含聊天记录、个人文件或 API Key，首次启动会看到一组示例对话。",
-          "设计方案（Beta 2.5）记录了整体架构、通信协议、原子工具箱与 SDK 设计，见<a href=\"docs/triton.html\">项目文档</a>；仓库地址：<a href=\"https://github.com/weilanfurry/Triton-AIOS\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/Triton-AIOS</a>。",
-          "Triton AIOS 是工作室「想法 → 原型」路径的一次完整落地；产品化、对外交付与长期维护由 <a href=\"https://ai.ttlab.si/\" target=\"_blank\" rel=\"noopener\">TractAGI</a> 承接。"
+          "设计方案（Beta 2.5）记录了整体架构、通信协议、原子工具箱与 SDK 设计，见<a href=\"docs/triton.html\">设计文档</a>；开发者层（应用 SDK、技能系统、核心工具与 HTTP API）见<a href=\"docs/tritonsdk.html\">TritonSDK 文档</a>；产品介绍见<a href=\"aios.html\">Triton AIOS 页面</a>。仓库地址：<a href=\"https://github.com/weilanfurry/Triton-AIOS\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/Triton-AIOS</a>。",
+          "Triton AIOS 是工作室「想法 → 原型」路径的一次完整落地：本地服务、浏览器打开，一切都在开放中演进。"
         ]
       },
       "hiwhy": {
@@ -294,13 +306,14 @@
         links: {
           model: "https://huggingface.co/PathinkOfficial/HiWhy-V2.1",
           download: null,
-          site: null,
+          site: "hiwhy.html",
           repo: null,
           docs: null
         },
         desc: [
           "何意味 HiWhy 专注于把想表达的意思写成合格的古体诗。它围绕字数、平仄、押韵和对仗等规则设计，不承担通用对话任务。",
-          "HiWhy-V2.1 已经在 Hugging Face 上线，模型页见 <a href=\"https://huggingface.co/PathinkOfficial/HiWhy-V2.1\" target=\"_blank\" rel=\"noopener\">PathinkOfficial/HiWhy-V2.1</a>。"
+          "HiWhy-V2.1 已经在 Hugging Face 上线，模型页见 <a href=\"https://huggingface.co/PathinkOfficial/HiWhy-V2.1\" target=\"_blank\" rel=\"noopener\">PathinkOfficial/HiWhy-V2.1</a>。",
+          "更多介绍与诗作选读见 <a href=\"hiwhy.html\">何意味 AI 页面</a> 与 <a href=\"hiwhy-poems.html\">何意味诗歌选（52 首）</a>。"
         ]
       },
       "kiometagent": {
@@ -352,6 +365,30 @@
           "同时保留旧版独立 exe 的编译目标，安装包与 .udf 文件关联不需要改动；源码以 GPL-3.0 开放，用 build.ps1 配合 MinGW 一键编译。仓库：<a href=\"https://github.com/weilanfurry/UildWork-ZERO-2\" target=\"_blank\" rel=\"noopener\">github.com/weilanfurry/UildWork-ZERO-2</a>。"
         ]
       },
+      "minitry": {
+        id: "ID // F-MT",
+        title: "MiniTry",
+        sub: "BLOCK PROGRAMMING TOOLCHAIN // 研发中",
+        tags: ["Blocks", "Agent", "研发中"],
+        specs: [
+          ["形态", "积木程序工具链"],
+          ["字典", "173 块 · 自动生成"],
+          ["自动化测试", "136 项全绿"],
+          ["工具面", "8 个工具"],
+          ["状态", "研发中"]
+        ],
+        links: {
+          model: null,
+          repo: null,
+          download: null,
+          site: "minitry.html",
+          docs: null
+        },
+        desc: [
+          "MiniTry 是一套面向积木程序的工具链：opcode 字典、编译器、无头 runner，以及一扇编译运行窗口。现在它接上了模型——在同一个工具面上读项目、改积木、跑断言，改坏了还能撤销。",
+          "演示 catch-coins 由 MiniTry 从文本生成积木，可直接在 TurboWarp Desktop 里运行；完整的开发过程与里程碑见 <a href=\"minitry.html\">MiniTry 页面</a>。"
+        ]
+      },
       "tailglass": {
         id: "ID // C-TG",
         title: "TailGlass",
@@ -366,12 +403,13 @@
           model: null,
           repo: null,
           download: null,
-          site: null,
+          site: "hardware.html#tailglass",
           docs: null
         },
         desc: [
           "TailGlass 是工作室在 AI 眼镜方向上的一个新想法，目前还在很早期的阶段：先定下名字，把方向记下来。",
-          "具体形态、能做什么、什么时候能看到，暂时都先不说——等做出来再一起看。"
+          "具体形态、能做什么、什么时候能看到，暂时都先不说——等做出来再一起看。",
+          "TailGlass 与 TailPhoto 同属硬件线 TailRobot；TailPhoto 已完成、即将发布，更多信息见 <a href=\"hardware.html\">硬件页面</a>。"
         ]
       }
     };

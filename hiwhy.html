@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>何意味 HiWhy — 专注古典诗词的 AI 模型 | 牵引力工作室 TractLab</title>
+  <meta name="description" content="何意味（HiWhy）是牵引力工作室的古典诗词模型：格律进入训练目标，专注五言、七言与宋词创作。HiWhy-V2.1 已在 HuggingFace 上线，公开选读 52 首。">
+  <link rel="icon" type="image/png" href="LOGO_Black.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("pulltogether-theme");
+      if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+        <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+        <span class="logo-text">
+          <span class="logo-cn">牵引力工作室</span>
+          <span class="logo-en">TractLab</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html">AIOS</a>
+        <a href="docs.html">文档</a>
+        <a href="contact.html">联系</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
+      </nav>
+      <div class="header-tools">
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav aria-label="面包屑"><ul class="crumb"><li><a href="index.html">首页</a></li><li><a href="products.html">产品线</a></li><li>何意味 AI</li></ul></nav>
+        <span class="eyebrow">HIWHY <span class="eyebrow__en">/ V2.1 已上线</span></span>
+        <h1 class="t-hero">把心里那点意思，<br>写成有余味的诗。</h1>
+        <p class="lead">
+          何意味（HiWhy）是一个专注古典诗词的 AI 模型。从五言、七言到宋词，它只做一件事——
+          在格律之内，把山川、风月与心事写进恰当的字句里。<b>HiWhy-V2.1 已在 HuggingFace 上线。</b>
+        </p>
+        <div class="page-hero__actions">
+          <a class="btn primary" href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">HuggingFace 模型卡 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="hiwhy-poems.html">读 52 首诗歌选 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero__meta">
+          <span><i></i>HiWhy-V2.1 · 已上线</span>
+          <span><i></i>单一用途模型</span>
+          <span><i></i>52 首公开选读</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container">
+      <div class="kv reveal">
+        <div><dt>定位</dt><dd>古典诗词模型</dd></div>
+        <div><dt>状态</dt><dd>HuggingFace 已上线</dd></div>
+        <div><dt>版本</dt><dd>HiWhy-V2.1</dd></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase__copy reveal">
+          <span class="eyebrow">为什么是诗 <span class="eyebrow__en">/ Why Poetry</span></span>
+          <h2 class="t-xl">诗里，要有景，<br>也要有心事。</h2>
+          <p class="lead">
+            一首诗的好，不止在字数和声韵。山川怎样入眼，一阵风怎样牵动心事，
+            都需要落在恰当的字句里。
+          </p>
+          <p class="body">
+            我们在意音韵、用词与意象，也在意读完之后留下的余味。
+            何意味就是为这件事造的——我们没有把它做成通用模型的附加技能，而是从基底开始，专注古典诗词创作。
+          </p>
+          <p class="body">
+            HiWhy-V2.1 已经在 HuggingFace 上线。比起解释它应该写成什么样，更愿意请你直接读一读它写下的诗。
+          </p>
+          <a class="btn" href="hiwhy-poems.html">进入诗歌选 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="pull-quote reveal">
+          <blockquote>愁人不自由，<br>夜久月如钩。<br>一寸心中事，<br>秋风吹白头。</blockquote>
+          <figcaption>《秋思》 · 何意味 HiWhy · 模型生成</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">名字 <span class="eyebrow__en">/ The Name</span></span>
+        <h2 class="t-xl">一个问候，也是一个追问。</h2>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(28px,3.4vw,44px)">
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5c3.6 0 6.5-2.6 6.5-5.9 0-3.3-2.9-5.9-6.5-5.9s-6.5 2.6-6.5 5.9c0 1.3.5 2.5 1.3 3.4L6 20l4-1"/><path d="M9.8 13.6v-1a2.2 2.2 0 1 1 3 2v1"/><path d="M12.2 17.2h.01"/></svg></span>
+            <span class="research-card__no">01 / 何意味</span>
+          </div>
+          <h3>「这有什么意义？」</h3>
+          <p>一个 AI 写古典诗词，这件事本身就值得被问一句「何意味」。我们不回避这个问题——它正是这个模型存在的理由。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6a3 3 0 0 1 3 3v10"/><path d="M20 7h-6a3 3 0 0 0-3 3"/><path d="M4 5.5V9"/><path d="M20 5.5V9"/></svg></span>
+            <span class="research-card__no">02 / HiWhy</span>
+          </div>
+          <h3>Hi + Why</h3>
+          <p>英文名把它拆成一次打招呼和一次发问。Hi 是「你好」，Why 是「为什么」——先问好，再问为什么。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4"/></svg></span>
+            <span class="research-card__no">03 / 纯</span>
+          </div>
+          <h3>「纯」是限制，不是修饰</h3>
+          <p>专注古典诗词：围绕诗体与词牌，探索字句、声韵与意境。范围越小，标准才能越硬。</p>
+        </article>
+
+        <article class="research-card reveal">
+          <div class="research-card__top">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V7"/><path d="M5 7h9l-1.6 2.6L14 12H5"/><path d="M18.5 11v8"/></svg></span>
+            <span class="research-card__no">04 / 技术路线</span>
+          </div>
+          <h3>把规则写进模型里</h3>
+          <p>格律不是事后的过滤器，而是训练目标的一部分。字句是否合格，在生成之前就已经被约束。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">技术路线 <span class="eyebrow__en">/ Method</span></span>
+        <h2 class="t-xl">语料、约束、评测，<br>都在训练里。</h2>
+        <p class="lead">
+          古体诗是一类约束极其明确的任务：字数与声韵有可检查的规则，意境与表达则仍需要人来细读。
+          这让我们能在一个足够小的模型上，把「规则内的一致性」研究透。
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top:clamp(28px,3.4vw,44px)">
+        <article class="card reveal" style="padding:clamp(24px,2.6vw,30px)">
+          <span class="research-card__no">01 / 语料</span>
+          <h3 class="t-lg" style="margin:10px 0 8px">按体裁对齐</h3>
+          <p class="body-sm">以历代古体诗为核心语料，围绕体裁、朝代、音韵体系做整理与对齐。</p>
+        </article>
+        <article class="card reveal" style="padding:clamp(24px,2.6vw,30px)">
+          <span class="research-card__no">02 / 约束</span>
+          <h3 class="t-lg" style="margin:10px 0 8px">可验证的硬约束</h3>
+          <p class="body-sm">把字数、平仄、押韵、对仗写成可验证的硬约束，直接参与训练，而不是等生成完再挑一首合格的。</p>
+        </article>
+        <article class="card reveal" style="padding:clamp(24px,2.6vw,30px)">
+          <span class="research-card__no">03 / 评测</span>
+          <h3 class="t-lg" style="margin:10px 0 8px">逐字格律检查</h3>
+          <p class="body-sm">以「能否通过逐字格律检查」为第一关，再看意象与用典是否成立。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sunken">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">诗作选读 <span class="eyebrow__en">/ Selected Poems</span></span>
+        <h2 class="t-xl">几首诗，几种心境。</h2>
+        <p class="lead">
+          已上线。山水、月色、风雨与心事，都可以成为它落笔的起点。
+          以下均为何意味生成的诗作，统一以简体展示，仅转换字形与调整分行。
+        </p>
+      </div>
+
+      <div class="poem-grid" style="margin-top:clamp(28px,3.4vw,44px)">
+        <figure class="poem reveal">
+          <h3 class="poem__title">月夜</h3>
+          <blockquote class="poem__text">月满中庭露未干，<br>银蟾影落桂花寒。<br>天风吹上玉楼去，<br>何处姮娥夜不看。</blockquote>
+          <figcaption class="poem__meta">何意味 HiWhy · 七言诗 · 模型生成</figcaption>
+        </figure>
+        <figure class="poem reveal">
+          <h3 class="poem__title">竹影</h3>
+          <blockquote class="poem__text">亭中有幽伴，<br>竹外有余清。<br>不受霜风落，<br>犹能作此声。</blockquote>
+          <figcaption class="poem__meta">何意味 HiWhy · 五言诗 · 模型生成</figcaption>
+        </figure>
+        <figure class="poem reveal">
+          <h3 class="poem__title">江雪</h3>
+          <blockquote class="poem__text">风雪夜来合，<br>江湖人去遥。<br>不知何处宿，<br>烟雨湿渔樵。</blockquote>
+          <figcaption class="poem__meta">何意味 HiWhy · 五言诗 · 模型生成</figcaption>
+        </figure>
+      </div>
+
+      <div class="reveal" style="display:flex;justify-content:center;margin-top:26px">
+        <a class="btn primary" href="hiwhy-poems.html">读全部 52 首 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">发布 <span class="eyebrow__en">/ Release</span></span>
+        <h2 class="t-xl">已在 HuggingFace 上线。</h2>
+        <p class="lead">
+          HiWhy-V2.1 已发布在 HuggingFace：模型卡、版本信息与使用方式都以模型页为准。
+          下面的三条只是它现在的状态。
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top:clamp(24px,3vw,36px)">
+        <div class="card reveal" style="padding:24px 26px">
+          <span class="pill"><span class="pill__dot pill__dot--live"></span>状态</span>
+          <h3 class="t-lg" style="margin:14px 0 6px">已上线</h3>
+          <p class="body-sm">HiWhy-V2.1 已在 HuggingFace 公开，可直接查看模型页。</p>
+          <a class="btn small" style="margin-top:10px" href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">HuggingFace <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card reveal" style="padding:24px 26px">
+          <span class="pill"><span class="pill__dot"></span>版本</span>
+          <h3 class="t-lg" style="margin:14px 0 6px">V2.1</h3>
+          <p class="body-sm">仓库 <span class="mono">PathinkOfficial/HiWhy-V2.1</span>。</p>
+        </div>
+        <div class="card reveal" style="padding:24px 26px">
+          <span class="pill"><span class="pill__dot"></span>规格</span>
+          <h3 class="t-lg" style="margin:14px 0 6px">见模型页</h3>
+          <p class="body-sm">参数量、推理成本与许可，以 HuggingFace 模型卡上的说明为准。</p>
+        </div>
+      </div>
+
+      <div class="note-box reveal" style="margin-top:18px">
+        <b>访问受限？</b>如果模型页提示需要登录或申请访问，请到 <a href="contact.html">开发群 / 社区群</a> 说一声，
+        我们会在群里同步开放进度。
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">常见问题 <span class="eyebrow__en">/ FAQ</span></span>
+        <h2 class="t-xl">关于何意味。</h2>
+      </div>
+
+      <div class="faq reveal" style="margin-top:clamp(24px,3vw,36px);max-width:860px">
+        <details open>
+          <summary>何意味可以写哪些诗词？</summary>
+          <div class="faq__body"><p>何意味专注古典诗词创作，诗歌选中包含五言、七言诗作与不同词牌的宋词。你可以从一个题目出发，或选择词牌，生成不同心境的诗词。</p></div>
+        </details>
+        <details>
+          <summary>它只会写诗吗？</summary>
+          <div class="faq__body"><p>是。何意味是单一用途模型，不做通用助手。如果你希望通过对话调用技能、生成应用，可以体验 <a href="aios.html">Triton AIOS v5.1 正式版</a>。</p></div>
+        </details>
+        <details>
+          <summary>为什么值得用一个小模型去写诗？</summary>
+          <div class="faq__body"><p>因为古体诗是一类约束极其明确的任务：字数、声韵有可检查的规则，意境与表达则仍需要人来细读。这让我们能在一个足够小的模型上，把「规则内的一致性」这件事研究透，这些经验也为我们的 AI 产品开发提供参考。</p></div>
+        </details>
+        <details>
+          <summary>已经发布了吗？在哪里看？</summary>
+          <div class="faq__body"><p>已经发布了：<a href="https://huggingface.co/PathinkOfficial/HiWhy-V2.1" target="_blank" rel="noopener">PathinkOfficial/HiWhy-V2.1</a> 已在 HuggingFace 上线，模型规格与许可请看模型卡。想聊使用问题或后续计划，可以到 <a href="contact.html">QQ 群</a>找我们。</p></div>
+        </details>
+        <details>
+          <summary>它能替代人写诗吗？</summary>
+          <div class="faq__body"><p>不能，也不是目标。它更像一把格律的尺子：你可以从一个题目、一处风景或一种心情开始，让它写下诗句。读到什么、喜欢哪一句，仍由你来决定。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="next-links reveal">
+        <a class="next-link" href="hiwhy-poems.html">
+          <span><small>继续读</small><strong>何意味诗歌选 · 52 首</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="next-link" href="minitry.html">
+          <span><small>另一条产品线</small><strong>MiniTry</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+            <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+            <span class="logo-text">
+              <span class="logo-cn">牵引力工作室</span>
+              <span class="logo-en">TractLab</span>
+            </span>
+          </a>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
+        </div>
+        <div class="footer-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
+            <li><a href="docs.html">文档</a></li>
+            <li><a href="contact.html">联系</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <ul>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
+            <li><a href="products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="products.html#uildwork">UildWork</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>通道</h4>
+          <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
+            <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
+            <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

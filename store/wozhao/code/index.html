@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我找网 · wozhao.com</title>
+    <meta
+      name="description"
+      content="我找网（wozhao.com）是一页式导航站，快速进入常用网站、工具和生活服务。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">找</div>
+          <div>
+            <p class="eyebrow">wozhao.com</p>
+            <h1>我找网</h1>
+          </div>
+        </div>
+
+        <p class="hero-copy">
+          一站式导航页。把常用站点、工具和生活入口放在一起，打开就能找。
+        </p>
+
+        <label class="search" for="searchInput">
+          <span>搜索导航</span>
+          <input id="searchInput" type="search" placeholder="输入站点名、分类或关键词" autocomplete="off" />
+        </label>
+
+        <div class="hero-stats" id="stats"></div>
+      </header>
+
+      <main id="navGrid" class="grid" aria-live="polite"></main>
+    </div>
+  </body>
+</html>

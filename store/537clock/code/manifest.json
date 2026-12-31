@@ -4,17 +4,20 @@
   "port": null,
   "platforms": ["win32"],
   "terminal": {
-    "input": "key",
+    "input": "terminal",
+    "echoInput": true,
     "controls": [
-      { "label": "t", "value": "t" },
-      { "label": "a", "value": "a" },
-      { "label": "w", "value": "w" },
-      { "label": "e", "value": "e" },
-      { "label": "l", "value": "l" },
-      { "label": "o", "value": "o" },
-      { "label": "s", "value": "s" },
-      { "label": "x", "value": "x" },
-      { "label": "q", "value": "q" }
+      { "label": "菜单", "value": "space" },
+      { "label": "继续", "value": "enter" },
+      { "label": "清零", "value": "t" },
+      { "label": "关于", "value": "a" },
+      { "label": "官网", "value": "w" },
+      { "label": "邮件", "value": "e" },
+      { "label": "许可", "value": "l" },
+      { "label": "开源", "value": "o" },
+      { "label": "清屏", "value": "s" },
+      { "label": "继续计时", "value": "x" },
+      { "label": "退出", "value": "q" }
     ]
   }
 }

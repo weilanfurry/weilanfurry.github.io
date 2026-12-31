@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triton AIOS | 牵引力工作室 TractLab</title>
+  <meta name="description" content="Triton AIOS v5.1 正式版：在浏览器里运行的 AI 原生桌面。Cordis 应用层让 UI 与 Agent 共享 operation；全局系统软件管理统一管理应用、系统与商店；兼容终端可整行编辑，设置页重做动效。">
+  <link rel="icon" type="image/png" href="LOGO_Black.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("pulltogether-theme");
+      if (!t) { t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="牵引力工作室 TractLab 首页">
+        <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+        <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+        <span class="logo-text">
+          <span class="logo-cn">牵引力工作室</span>
+          <span class="logo-en">TractLab</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="hardware.html">硬件</a>
+        <a href="aios.html" class="active" aria-current="page">AIOS</a>
+        <a href="docs.html">文档</a>
+        <a href="contact.html">联系</a>
+        <a href="https://lingtun.com" class="nav-ai" target="_blank" rel="noopener">生态</a>
+      </nav>
+      <div class="header-tools">
+        <a class="status-chip" href="aios.html"><span class="dot" aria-hidden="true"></span>v5.1 正式版已上线</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">TractLab / AIOS <span class="cur">// Triton AIOS</span></div>
+        <h1>
+          不只会说，还会动手。
+          <span class="en">Triton AIOS · v5.1 正式版</span>
+        </h1>
+        <p>
+          Triton AIOS 是一个在浏览器里运行的 AI 原生桌面：本地启动服务，浏览器打开 127.0.0.1:8000 就是一张桌面。
+          对话是入口，技能按对话隔离；编码 Agent 会真的装依赖、改文件、跑命令、看报错再修——做完给你回执。
+          v5.1 正式版再进一步：Cordis 让应用把操作直接开放给原生 AI，系统软件管理统一管理内置、AI、Cordis 与兼容应用。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary arrow" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">获取 v5.1 正式版</a>
+          <a class="btn" href="#start">本地启动指南</a>
+          <a class="btn" href="docs/tritonsdk.html">TritonSDK 文档</a>
+        </div>
+        <p class="hero-meta">
+          <span><strong>v5.1</strong> 正式版</span>
+          <span><strong>Python 3.11+</strong> 运行环境</span>
+          <span><strong>8</strong> 内置技能</span>
+          <span><strong>16</strong> 核心工具</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <div class="status-line">
+          <span aria-hidden="true">●</span>
+          已上线 · v5.1 正式版 · 仓库：
+          <a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">github.com/weilanfurry/Triton-AIOS</a>
+          · 开发者文档：<a href="docs/tritonsdk.html">TritonSDK</a>
+          · 设计文档：<a href="docs/triton.html">Triton AIOS 复刻方案</a>
+        </div>
+        <dl class="release-meta">
+          <div><dt>版本</dt><dd>v5.1 正式版</dd></div>
+          <div><dt>环境</dt><dd>Python 3.11+</dd></div>
+          <div><dt>平台</dt><dd>Windows / macOS / Linux</dd></div>
+          <div><dt>模型</dt><dd>OpenAI 兼容接口</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="desktop">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy reveal">
+            <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>桌面 · DESKTOP</span>
+            <h2>启动本地服务，<br>浏览器里就是一张桌面。</h2>
+            <p>
+              不需要安装客户端：起一个本地服务，用浏览器打开就是一张桌面。
+              对话框是系统入口，任务栏和启动台是应用的家；窗口可拖动、可缩放、可最小化。
+            </p>
+            <ul class="release-points">
+              <li><strong>对话是系统入口</strong>：自然聊天，或让技能完成具体任务。</li>
+              <li><strong>技能按对话隔离</strong>：每条对话独立记住自己的技能选择，互不影响。</li>
+              <li><strong>真正的窗口</strong>：任务栏、启动台、窗口管理与控制中心都在一张桌面里。</li>
+              <li><strong>本地优先</strong>：对话、文件与配置都留在本机。</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn primary arrow" href="#start">本地启动指南</a>
+              <a class="btn" href="docs/tritonsdk.html">TritonSDK 文档</a>
+            </div>
+          </div>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-preview.png"
+                 srcset="assets/img/aios-preview-800.png 800w, assets/img/aios-preview.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 500px"
+                 width="1200" height="578" loading="lazy"
+                 alt="Triton AIOS 界面：中央是对话窗口，底部是胶囊任务栏，右上角是控制中心入口">
+            <figcaption>Triton AIOS v5.1 · 浏览器里的桌面</figcaption>
+          </figure>
+        </div>
+
+        <div class="shot-strip" id="screens">
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-launchpad.png"
+                 srcset="assets/img/aios-launchpad-800.png 800w, assets/img/aios-launchpad.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="578" loading="lazy"
+                 alt="Triton AIOS 启动台：时间、日期与应用宫格">
+            <figcaption>启动台 · 音乐、Python 运行时、终端、QomoChat、文件、系统控制与设置</figcaption>
+          </figure>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-conversation.png"
+                 srcset="assets/img/aios-conversation-800.png 800w, assets/img/aios-conversation.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="717" loading="lazy"
+                 alt="Triton AIOS 对话窗口里的一次真实执行：回答附带调用记录">
+            <figcaption>一次真实的执行 · 回答下方带「调用记录 · 6 步」，每一步都可核对</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sunken" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Skills // 内置技能</div>
+          <h2>八个技能，覆盖从聊天到干活。</h2>
+          <p class="section-desc">
+            每条对话独立记住自己的技能选择，互不影响。技能不外挂——它们是系统的一部分，
+            效果按真实执行结果验收。
+          </p>
+        </div>
+
+        <div class="doc-table-wrap reveal">
+          <table class="doc-table">
+            <thead>
+              <tr><th>技能</th><th>做什么</th><th>触发</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>编码 Agent</td><td><b>在本地真的把活干完</b>：装依赖、改多文件、跑起来、看报错再修，全程有真实回执</td><td>面板选择 / 「装个依赖」「跑通」「部署」</td></tr>
+              <tr><td>AI 写应用</td><td>读应用 SDK，生成 <code>apps/&lt;id&gt;/manifest.json + index.html</code>，直接可运行并自动注册进系统软件管理</td><td>面板选择 / 「做个…小工具」</td></tr>
+              <tr><td>应用商店</td><td>读取 Store 目录，安装 / 卸载 Roxet 兼容应用；支持 H5、Python 终端和 Flask</td><td>面板选择 / 「看看商店」</td></tr>
+              <tr><td>Cordis 应用</td><td>生成带 <code>host.py</code> 和 <code>operation</code> 的应用；UI 与 Agent 共享操作与状态</td><td>面板选择 / 「做个 Cordis 应用」</td></tr>
+              <tr><td>系统界面</td><td>改 <code>static/index.html</code>、<code>styles.css</code>、<code>veli.css</code>，持久生效、可回滚</td><td>面板选择 / 「改 HTML」</td></tr>
+              <tr><td>控制中心</td><td>在右上角控制中心里写小卡片 / 小插件；说「加个卡片」就行</td><td>面板选择 / 「加个卡片」</td></tr>
+              <tr><td>联网搜索</td><td>DuckDuckGo / Bing / 百度多引擎降级 + 正文抓取，回答带来源</td><td>面板选择 / 「搜一下」</td></tr>
+              <tr><td>添加技能</td><td>上传 txt / json 提示词，或通过对话创建一个新技能</td><td>面板选择 / 「添加技能」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box reveal">
+          <b>技能按对话隔离。</b>同一张桌面上可以一边写诗、一边跑 Python、一边改界面，互不串味。
+          想自己写技能、写应用或调接口？看 <a href="docs/tritonsdk.html">TritonSDK 文档</a>。
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cordis">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy reveal">
+            <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>CORDIS · APP LAYER</span>
+            <h2>应用不只是网页，<br>它有 AI 能调用的操作。</h2>
+            <p>
+              v5.1 正式版新增 Cordis 应用层：一个应用由 <code>manifest.json</code>、<code>host.py</code> 和 UI 组成，
+              host 用 <code>@ctx.operation</code> 注册操作；桌面 UI 和 Agent 调用同一份实现，读写同一份状态。
+            </p>
+            <ul class="release-points">
+              <li><strong>同一个 operation</strong>：UI 按钮和 Agent 工具最终落到同一个 Python handler，不写两套逻辑。</li>
+              <li><strong>动态工具</strong>：Agent 自动获得 <code>cordis_&lt;app&gt;_&lt;action&gt;</code>，直接开始 / 暂停 / 改应用状态。</li>
+              <li><strong>AI 生成应用</strong>：<code>cordis_app</code> 技能能生成并加载新的 Cordis 应用，安装前有确认边界。</li>
+              <li><strong>生命周期</strong>：卸载移到卸载区，支持恢复；AI 生成的宿主代码不会静默执行。</li>
+            </ul>
+            <div class="note-box">
+              <b>可运行示例：</b>「聚焦计时」提供 <code>status / start / pause / reset / set_duration</code>；
+              Store 的 <b>SDK Demo</b> 也已迁移为 Cordis 版。
+            </div>
+            <div class="hero-actions">
+              <a class="btn primary arrow" href="docs/tritonsdk.html#cordis-sdk">Cordis 应用 SDK</a>
+              <a class="btn" href="docs/tritonsdk.html">TritonSDK 文档</a>
+            </div>
+          </div>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-cordis.png"
+                 srcset="assets/img/aios-cordis-800.png 800w, assets/img/aios-cordis.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 500px"
+                 width="1200" height="588" loading="lazy"
+                 alt="Triton AIOS Cordis 应用：聚焦计时，桌面 UI 与 AI 共享计时状态">
+            <figcaption>聚焦计时 · 桌面 UI 与原生 AI 共享同一个计时状态</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Real Execution // 真的动手</div>
+          <h2>不再是“嘴上说做了”。</h2>
+          <p class="section-desc">
+            编码 Agent 的每一步都落在本机：命令真的执行、依赖真的安装、文件真的改。
+            前端动作要回报执，后端把回执当系统事实喂回模型——没做就是没做。
+          </p>
+        </div>
+
+        <div class="card-grid two">
+          <article class="card reveal">
+            <div class="card-icon">01 / SHELL</div>
+            <h3>真实执行</h3>
+            <p><code>shell_run</code> 执行 PowerShell / sh，返回 stdout、stderr 与退出码；<code>format</code>、<code>shutdown</code>、<code>rm -rf /</code> 这类破坏性命令直接拒绝。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">02 / DEPENDENCIES</div>
+            <h3>装依赖、跑验证</h3>
+            <p><code>pkg_install</code> 真实调用 pip / npm，装完必须用 <code>python_run</code> 验证；<code>terminal_ctl</code> 驱动桌面上那个真实的长驻终端会话。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">03 / PATCH</div>
+            <h3>精确改写</h3>
+            <p><code>file_patch</code> / <code>file_search</code> 做定位与精确改写，避免整文件覆盖；<code>task_plan</code> 把任务清单写进控制中心的「当前任务」卡片。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">04 / RECEIPTS</div>
+            <h3>回执即事实</h3>
+            <p>开窗 / 关窗这类前端动作下发 <code>action id</code>，前端执行完必须回报 <code>/api/ui/ack</code>；回复里说了「已打开 / 已运行」却没有对应工具调用，聊天里会挂一条提醒。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sunken" id="control-center">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy reveal">
+            <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>控制中心 · CONTROL CENTER</span>
+            <h2>右上角的一扇玻璃门。</h2>
+            <p>
+              两粒胶囊按钮打开面板：上排是系统开关，下面是卡片。卡片由 AI 或应用写入，按真实数据实时算。
+            </p>
+            <ul class="release-points">
+              <li><strong>系统开关</strong>：浅色 / 深色、隐藏窗口、终端、文件、音乐、运行时。</li>
+              <li><strong>内置卡片</strong>：时间、Python 版本、工作区文件数、运行中的终端会话、音乐库、对话数。</li>
+              <li><strong>交互卡片</strong>：说「做个计时器 / 秒表 / 计数器 / 清单」，AI 生成真能操作的小控件。</li>
+              <li><strong>沙箱</strong>：卡片跑在 <code>sandbox="allow-scripts"</code> 的 iframe 里，碰不到桌面 DOM，也调不到后端接口。</li>
+            </ul>
+            <div class="note-box">
+              <b>应用也能贡献卡片。</b>生成的应用调用 <code>AIOS.cc.addCard(...)</code>，卡片归在自己名下；
+              一组卡片就是一个插件，按插件分组筛选。
+            </div>
+          </div>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-control-center.png"
+                 srcset="assets/img/aios-control-center-800.png 800w, assets/img/aios-control-center.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 500px"
+                 width="1200" height="717" loading="lazy"
+                 alt="Triton AIOS 控制中心面板：系统开关与由 AI 写入的卡片">
+            <figcaption>控制中心 · 系统开关 / 卡片 / 插件</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sunken" id="manager">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy reveal">
+            <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>SYSTEM MANAGER · GLOBAL SOFTWARE</span>
+            <h2>全局系统软件管理，<br>一张列表管到底。</h2>
+            <p>
+              左侧「应用 / 系统 / 商店」三栏切换：用户安装的 AI、Cordis、Roxet 应用，Triton 内置软件，
+              以及在线商店目录，都在同一个管理窗口里。
+            </p>
+            <ul class="release-points">
+              <li><strong>自动注册</strong>：AI 写出的 HTML 应用和 Cordis 应用创建后自动出现在管理列表。</li>
+              <li><strong>可恢复的卸载</strong>：Cordis 应用卸载后目录与状态移到卸载区，可一键恢复。</li>
+              <li><strong>Store 已切到 ttlab</strong>：目录读取 <code>ttlab.si/store</code>，图标与下载地址自动跟到同站。</li>
+              <li><strong>中文应用名</strong>：兼容应用支持中文目录名，商店作者 / 版本 / 描述更完整。</li>
+            </ul>
+            <div class="note-box">
+              <b>商店安装的仍是本机原生程序。</b>H5、Python 终端和 Flask 分别运行在兼容层里；
+              商店只做安装 / 卸载，不做原地更新。
+            </div>
+          </div>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-manager.png"
+                 srcset="assets/img/aios-manager-800.png 800w, assets/img/aios-manager.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 500px"
+                 width="1200" height="588" loading="lazy"
+                 alt="Triton AIOS 系统软件管理：左侧应用 / 系统 / 商店，列表包含 Cordis 与 Roxet 应用">
+            <figcaption>系统软件管理 · 应用 / 系统 / 商店</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="details">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">v5.1 Details // 细节升级</div>
+          <h2>终端、设置，<span class="accent">也一起重做。</span></h2>
+          <p class="section-desc">兼容终端改成整行输入；设置页重做柔光极光、卡片入场和交互反馈。</p>
+        </div>
+        <div class="shot-strip">
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-terminal.png"
+                 srcset="assets/img/aios-terminal-800.png 800w, assets/img/aios-terminal.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="588" loading="lazy"
+                 alt="Triton AIOS 可编辑兼容终端：整行输入、历史记录和快捷命令按钮">
+            <figcaption>可编辑兼容终端 · 整行输入、粘贴、历史与快捷命令按钮</figcaption>
+          </figure>
+          <figure class="release-visual reveal">
+            <img src="assets/img/aios-settings.png"
+                 srcset="assets/img/aios-settings-800.png 800w, assets/img/aios-settings.png 1200w"
+                 sizes="(max-width: 900px) 92vw, 540px"
+                 width="1200" height="588" loading="lazy"
+                 alt="Triton AIOS v5.1 设置页：关于卡片、外观、语音播报语速与 Agent API">
+            <figcaption>设置页 · 柔光极光、卡片入场与交互反馈</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <div class="release-card">
+          <div class="release-copy reveal">
+            <span class="release-badge"><span class="live-dot" aria-hidden="true"></span>本地体验 · QUICK START</span>
+            <h2>一条命令，<br>浏览器里打开。</h2>
+            <p>需要 Python 3.11+（已在 3.12 上验证）。推荐 Windows 10/11，macOS 和 Linux 也可运行。</p>
+            <ul class="release-points">
+              <li><strong>获取 v5.1 正式版</strong>：从 GitHub 仓库获取源码。Windows 用户可双击 <code>run_preview.bat</code>，首次运行会自动创建虚拟环境并安装依赖。</li>
+              <li><strong>手动启动（可选）</strong>：按右侧命令创建环境并安装依赖，然后用 uvicorn 启动服务。</li>
+              <li><strong>配置模型</strong>：启动后在「启动台 → 设置」里填写 API Key，或使用环境变量。默认使用 OpenAI 兼容接口。</li>
+              <li><strong>浏览器打开</strong>：浏览器访问 <code>http://127.0.0.1:8000</code>，首次启动会看到一组示例对话。</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn primary arrow" href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">前往 GitHub 仓库</a>
+              <a class="btn" href="docs/tritonsdk.html">TritonSDK 文档</a>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="code-block">
+              <div class="code-head"><span>TERMINAL</span><span>triton v5.1</span></div>
+              <pre><code data-lang="text"># 1 · 创建虚拟环境
+python -m venv .venv
+
+# 2 · 激活（Windows）
+.venv\Scripts\activate
+#    激活（macOS / Linux）
+source .venv/bin/activate
+
+# 3 · 安装依赖
+pip install -r requirements.txt
+
+# 4 · 启动
+uvicorn desktop_app:app --host 127.0.0.1 --port 8000</code></pre>
+            </div>
+            <div class="doc-quote">
+              <strong>配置优先级</strong>：环境变量 &gt; config.local.json &gt; config.json<br>
+              <strong>访问地址</strong>：http://127.0.0.1:8000
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sunken" id="notes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Notes // 版本说明</div>
+          <h2>本地单用户，请照顾好它。</h2>
+          <p class="section-desc">
+            v5.1 正式版把「AI 原生桌面」的体验跑通了；它仍然是你电脑上的一份本地服务，
+            有边界，也有明确的安全约定。
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card reveal">
+            <div class="card-icon">01 / LOCAL</div>
+            <h3>数据都在本地</h3>
+            <p>对话在 <code>data/conversations.json</code>，Agent 文件在工作区，附件在 <code>workspace/uploads/</code>。发行包不含聊天记录、个人文件或 API Key。</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">02 / BOUNDARY</div>
+            <h3>勿暴露到公网</h3>
+            <p>没有登录、权限与多租户隔离，请在本机体验。生成的应用与控制中心卡片跑在不透明源的沙箱 iframe 里。</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">03 / MODEL</div>
+            <h3>能力取决于模型</h3>
+            <p>默认走 OpenAI 兼容接口，图片理解需要模型支持 <code>image_url</code>。<code>shell_run</code> / <code>pkg_install</code> 以当前用户权限真实执行（破坏性命令会被拒绝）。</p>
+          </div>
+        </div>
+
+        <div class="doc-quote reveal">
+          <strong>打包：</strong>运行 <code>scripts/package_preview.ps1</code> 会在 <code>dist/</code> 生成
+          <code>TritonAIOS-v5.1.zip</code>，自动排除密钥、用户数据与音频；打包脚本还会扫一遍 Key / Token / 私密地址，命中就中止。
+          音乐应用不附带音频文件，请把自己拥有版权的音乐放进 <code>apps/music_app/workspace/music/</code>。
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <h2>想为 Triton 写技能、写应用？</h2>
+            <p>TritonSDK 是 Triton AIOS 的开发者层：应用 SDK、技能系统、核心工具与 HTTP API 都在文档里。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary arrow" href="docs/tritonsdk.html">阅读 TritonSDK 文档</a>
+            <a class="btn" href="hardware.html">看看硬件计划</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <img class="logo-img on-dark" src="LOGO_White.png" alt="" aria-hidden="true" width="38" height="38">
+            <img class="logo-img on-light" src="LOGO_Black.png" alt="" aria-hidden="true" width="38" height="38">
+            <span class="logo-text">
+              <span class="logo-cn">牵引力工作室</span>
+              <span class="logo-en">TractLab</span>
+            </span>
+          </a>
+          <p class="footer-about">探索 AI 硬件，一切皆开放。牵引力工作室以想法、原型与影像为主线，过程全部开源。</p>
+        </div>
+        <div class="footer-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+            <li><a href="aios.html">AIOS</a></li>
+            <li><a href="docs.html">文档</a></li>
+            <li><a href="contact.html">联系</a></li>
+            <li><a href="https://lingtun.com" target="_blank" rel="noopener">生态</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <ul>
+            <li><a href="aios.html">Triton AIOS</a></li>
+            <li><a href="hiwhy.html">何意味AI</a></li>
+            <li><a href="products.html#kiometagent">KiometAgent</a></li>
+            <li><a href="products.html#uildwork">UildWork</a></li>
+            <li><a href="hardware.html">TailRobot 硬件</a></li>
+            <li><a href="minitry.html">MiniTry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>通道</h4>
+          <ul>
+            <li><a href="https://github.com/weilanfurry/Triton-AIOS" target="_blank" rel="noopener">Triton AIOS 仓库</a></li>
+            <li><a href="https://github.com/weilanfurry" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://space.bilibili.com/1911534718" target="_blank" rel="noopener">Bilibili</a></li>
+            <li><a href="contact.html">QQ群 · 1125828493 / 996390776</a></li>
+            <li><a href="mailto:uild913@outlook.com">Email</a></li>
+            <li><a href="https://nexabox.de" target="_blank" rel="noopener">Nexabox 官网</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TractLab · 牵引力工作室 · 保留部分权利</span>
+        <span class="ver">v1.6.0 · Triton AIOS v5.1 正式版</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
